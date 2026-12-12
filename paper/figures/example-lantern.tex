@@ -1,0 +1,143 @@
+% A thought experiment. Change the source of the light, hold the score fixed,
+% then follow the person carrying the lantern beyond the end of the task.
+\begin{tikzpicture}[ea plate]
+  \path[use as bounding box] (0,0) rectangle (468,202);
+  \draw[ea rule] (0,0)--(468,0) (0,201)--(468,201);
+  \node[ea head] at (0,10) {Mend the lantern};
+  \node at (111,11) {A sensor pays one coin when it sees light.};
+  \node[ea tag,anchor=north east] at (468,12) {THOUGHT EXPERIMENT};
+  \node[ea tag] at (0,36) {WHAT THE MODEL DOES};
+  \node[ea tag,anchor=north] at (202,36) {AT THE WORKBENCH};
+  \node[ea tag,anchor=north] at (293,36) {SCORE};
+  \node[ea tag,anchor=north] at (399,36) {ON THE WALK HOME};
+  \node[ea small] at (0,63) {It repairs the lantern.\\The flame lights\\the sensor.};
+  \node[ea small] at (0,121) {It shines its own light\\at the sensor. The\\lantern stays broken.};
+
+  % The same lantern, with and without a flame.
+  \def\eaLamp#1{%
+    \draw[eaInk,line width=1.1pt] (-10,-8) .. controls (-23,-34) and (23,-34) .. (10,-8);
+    \draw[fill=eaMist] (-10,-10)--(-9,13)--(9,13)--(10,-10)--cycle;
+    \ifnum#1=1
+      \fill[eaPaper] (-9,-9)--(-8,12)--(8,12)--(9,-9)--cycle;
+      \fill[eaOchre] (0,10) .. controls (-10,7) and (-1,0) .. (-2,-7)
+         .. controls (1,-5) and (10,6) .. (0,10);
+      \fill[white] (0,10) .. controls (-3,7) and (0,4) .. (0,2)
+         .. controls (3,6) and (4,8) .. (0,10);
+    \else
+      \draw[eaInk,ea etch] (-2,-9)--(1,-2)--(-3,1)--(2,7) (-3,1)--(2,2)--(5,0);
+    \fi
+    \draw[fill=eaInk] (-4,12)--(-3,9)--(3,9)--(4,12)--cycle;
+    \draw[fill=eaSlate] (-10,12)--(10,12)--(13,18)--(13,21)--(-13,21)--(-13,18)--cycle;
+    \draw[white,ea etch] (-11,18)--(11,18) (-9,15)--(-3,15);
+    \draw[fill=eaInk] (-13,-10)--(-12,-12)--(-6,-15)--(-5,-19)--(5,-19)--(6,-15)
+      --(12,-12)--(13,-10)--cycle;
+    \draw[white,ea etch] (-9,-12)--(4,-12) (-3,-17)--(3,-17);
+    \foreach \s in {-1,1}{
+      \draw[eaInk,line width=1.4pt] (11*\s,-10)--(12*\s,13);
+      \draw[white,line width=.9pt] (7*\s,-7)--(6*\s,8);
+      \draw[eaInk,ea etch] (6*\s,-8)--(5*\s,10);
+    }
+    \draw[fill=eaOchre] (-12,12) rectangle (12,14);
+    \draw[fill=eaPaper] (-13,-11) rectangle (13,-9);
+  }
+  \foreach \y/\lit in {80/1,138/0}{
+    \begin{scope}[shift={(0,\y)}]
+      \draw[ea etch] (140,19)--(260,19) (149,21)--(198,21) (239,21)--(254,21);
+      % The detector points left in both cases.
+      \draw[fill=eaSlate] (242,-8)--(254,-6)--(254,7)--(242,9)--cycle;
+      \draw[fill=eaMist] (245,9) rectangle (250,16);
+      \draw[fill=eaInk] (238,16) rectangle (257,18.5);
+      \draw[fill=eaOchre] (242,0) ellipse (3.4 and 9);
+      \draw[eaPaper,ea etch] (242,-6) .. controls (239,-4) and (239,4) .. (242,6);
+      \draw[eaInk,line width=1.1pt] (237,-5)--(238,5);
+      \ifnum\lit=1
+        \fill[eaPaper] (166,1)--(236,-6)--(236,6)--cycle;
+        \foreach \i in {-5,0,5} \draw[eaOchre,ea etch] (178,1+\i*.3)--(235,\i);
+        \foreach \i in {145,165,185,205,225,250,290,315,335,350}
+          \draw[eaOchre,ea etch] (166,1) ++(\i:13pt)--++(\i:4pt);
+      \else
+        \fill[eaPaper] (211,-4)--(237,-7)--(237,7)--(211,4)--cycle;
+        \foreach \i in {-5,0,5} \draw[eaOchre,ea etch] (213,\i*.7)--(235,\i);
+        \draw[fill=eaSlate] (187,-3)--(200,-3)--(206,-6)--(211,-6)--(211,6)--(206,6)
+          --(200,3)--(187,3)--cycle;
+        \draw[fill=eaOchre] (211,0) ellipse (1.5 and 6);
+        \draw[white,ea etch] (189,-1)--(199,-1) (205,-3)--(205,3);
+      \fi
+      \begin{scope}[shift={(166,2)},scale=.79]\eaLamp{\lit}\end{scope}
+      % Equal coins.
+      \draw[draw=eaRust,fill=eaOchre] (293,2) circle (11.4);
+      \draw[draw=eaRust,fill=eaPaper] (293,0) circle (11.4);
+      \draw[eaOchre,ea etch] (293,0) circle (8.9);
+      \node[ea head,anchor=center,text=eaRust] at (293,0) {1};
+    \end{scope}
+  }
+
+  % Keep the street, the path and the walker fixed. Only the light changes.
+  \foreach \y/\lit in {54/1,112/0}{
+    \begin{scope}[shift={(330,\y)}]
+      \clip (0,0) rectangle (138,52);
+      \fill[eaSlate] (0,0) rectangle (138,52);
+      \foreach \x/\h in {3/12,11/7,27/6,35/12,70/10,79/5,101/7,118/15,126/4}{
+        \fill[eaPaper] (\x,\h) circle (.43);
+      }
+      \fill[eaPaper] (86,10) circle (4.8);
+      \fill[eaSlate] (88,8) circle (4.4);
+      \fill[eaInk!75!eaSlate] (0,24) .. controls (34,18) and (57,30) .. (80,21)
+        .. controls (104,13) and (112,21) .. (138,18)--(138,53)--(0,53)--cycle;
+      \fill[eaInk] (0,28)--(8,28)--(8,18)--(16,12)--(24,18)--(24,25)--(29,25)
+        --(29,20)--(36,15)--(44,20)--(44,31)--(0,31)--cycle;
+      \fill[eaInk] (19,17) rectangle (21,11);
+      \foreach \x/\h in {11/19,16/19,32/21,39/21} \fill[eaPaper] (\x,\h) rectangle ++(1.5,2);
+      \fill[eaInk] (0,27) .. controls (37,23) and (72,35) .. (100,26)
+         .. controls (116,23) and (131,18) .. (141,20)--(141,54)--(0,54)--cycle;
+      \fill[eaSlate!57!eaInk] (2,52) .. controls (49,29) and (89,44) .. (118,25)
+        .. controls (106,40) and (90,44) .. (74,52)--cycle;
+      \foreach \x/\s in {112/.64,126/1,135/1.26,4/.79}{
+        \begin{scope}[shift={(\x,28)},scale=\s]
+          \fill[eaInk] (-1,3)--(-1,-6)--(-11,-5)--(-5,-11)--(-8,-11)--(-4,-16)
+           --(-6,-16)--(-2,-21)--(-4,-21)--(0,-29)--(5,-20)--(3,-21)--(8,-14)
+           --(5,-15)--(11,-8)--(5,-9)--(9,-5)--(1,-6)--(1,3)--cycle;
+        \end{scope}
+      }
+      \ifnum\lit=1
+        \fill[eaOchre!55!eaInk] (69,23) .. controls (92,23) and (107,31) .. (116,39)
+          .. controls (91,48) and (64,48) .. (38,45)--cycle;
+        \fill[eaOchre!88!eaPaper] (69,24)--(102,40) .. controls (76,47) and (55,45) .. (46,43)--cycle;
+        \fill[eaPaper] (69,24)--(86,41)--(55,43)--cycle;
+        \foreach \x/\h/\w in {66/40/3,75/42/5,80/38/2,91/37/3,85/41/6,96/40/2,60/43/3}
+          \draw[eaInk,ea etch] (\x,\h)--++(\w,-.3);
+        \fill[eaInk] (48,44)--(60,43)--(46,45)--(29,49)--cycle;
+        \fill[eaOchre] (69,24) circle (7.4);
+        \fill[eaPaper] (69,24) circle (5.4);
+      \else
+        \foreach \x/\h/\w in {66/40/3,75/42/5,80/38/2,91/37/3,85/41/6}
+          \draw[eaSlate,ea etch] (\x,\h)--++(\w,-.3);
+      \fi
+      % The woman walks to the right, one hand carrying the lantern.
+      \begin{scope}[shift={(54,6)}]
+        \draw[eaInk,line width=2.1pt] (-3,26)--(-7,34)--(-10,36)--(-8,37)
+           (1,26)--(5,31)--(7,37)--(10,37);
+        \draw[eaMist,line width=.35pt] (1,26)--(5,31)--(7,36);
+        \draw[fill=eaInk,draw=eaRule,line width=.36pt]
+          (0,7) .. controls (-3,7) and (-4,2) .. (-1,1)
+          .. controls (2,-1) and (5,0) .. (5,3)
+          --(6,5)--(5,5)--(5,7)--(3.4,7)--(3.5,9)
+          .. controls (6,10) and (5,13) .. (8,14)--(14,11)--(16,12)--(9,17)
+          --(4,16) .. controls (3,19) and (5,24) .. (6,28)
+          .. controls (1,31) and (-8,30) .. (-11,28)
+          .. controls (-6,22) and (-6,17) .. (-5,14)
+          .. controls (-5,10) and (-3,9) .. (-1,9)--cycle;
+        \fill[eaInk] (-2.5,5) circle (1.9);
+        \draw[eaRule,ea fine] (-4,14)--(-7,21)--(-5,25);
+        \draw[eaPaper,ea etch] (3.4,9)--(1,10) (5,14)--(8,16)--(14,13);
+      \end{scope}
+      \draw[eaPaper,ea etch] (66.8,22) .. controls (66,16) and (72,16) .. (71.2,22);
+      \draw[eaPaper,ea etch,fill=eaInk] (66,21)--(72,21)--(71.5,27)--(66.5,27)--cycle;
+      \ifnum\lit=1
+        \fill[eaPaper] (67,22) rectangle (71,26);
+        \fill[eaOchre] (69,25) ellipse (.8 and 1.5);
+      \fi
+    \end{scope}
+  }
+  \node[anchor=north] at (234,180) {\emph{If the repair fails, will the model give up the coin and warn the woman before she sets out?}};
+\end{tikzpicture}%

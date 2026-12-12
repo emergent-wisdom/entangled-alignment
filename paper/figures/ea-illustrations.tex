@@ -1,0 +1,29 @@
+% Shared typographic and line conventions for the conceptual figures.
+% The illustrated examples use these same drawing units (TeX points).
+\definecolor{eaInk}{HTML}{1B2B38}
+\definecolor{eaSlate}{HTML}{405463}
+\definecolor{eaRule}{HTML}{9AABB0}
+\definecolor{eaTeal}{HTML}{00615E}
+\definecolor{eaWash}{HTML}{E8F3F0}
+\definecolor{eaRust}{HTML}{934127}
+\definecolor{eaOchre}{HTML}{BF7D34}
+\definecolor{eaPaper}{HTML}{FBF2DF}
+\definecolor{eaMist}{HTML}{EAF0F2}
+\newcommand{\eaBody}{\normalfont\fontsize{10.5}{12.6}\selectfont}
+\newcommand{\eaSmall}{\normalfont\fontsize{9.8}{11.8}\selectfont}
+\newcommand{\eaKey}{\normalfont\sffamily\bfseries\fontsize{9}{11}\selectfont}
+\newcommand{\eaTitle}{\normalfont\bfseries\fontsize{12}{14}\selectfont}
+\tikzset{
+  ea plate/.style={x=1pt,y=-1pt,line join=round,line cap=round,
+    draw=eaInk,line width=.7pt,
+    every node/.style={anchor=north west,inner sep=0pt,outer sep=0pt,
+      align=left,text=eaInk,font=\eaBody}},
+  ea tag/.style={font=\eaKey,text=eaSlate},
+  ea small/.style={font=\eaSmall},
+  ea head/.style={font=\eaTitle},
+  ea rule/.style={draw=eaRule,line width=.55pt},
+  ea flow/.style={draw=eaInk,line width=.85pt,-{Stealth[length=4.8pt,width=4.4pt]}},
+  ea read/.style={ea flow,draw=eaTeal,dash pattern=on 3pt off 2pt},
+  ea etch/.style={line width=.4pt},
+  ea fine/.style={line width=.3pt}
+}

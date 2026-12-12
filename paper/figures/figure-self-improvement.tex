@@ -1,50 +1,56 @@
-% Figure: The Reader-Anchored Successor-Training Loop
-% Layout: four deliberate horizontal bands with a symmetric transfer row,
-% isolated reject path, matched delta cards, and bookending status bands.
-\begin{tikzpicture}[
-    box/.style={draw=black!70, rounded corners=3pt, align=center, font=\small, line width=0.8pt},
-    flowbox/.style={box, text width=2.65cm, minimum height=2.10cm},
-    genbox/.style={flowbox, fill=blue!6, draw=blue!55!black},
-    artifactbox/.style={flowbox, fill=green!7, draw=green!45!black},
-    gatebox/.style={flowbox, fill=yellow!8, draw=yellow!45!black},
-    deltabox/.style={box, fill=gray!7, text width=5.25cm, minimum height=1.55cm, font=\footnotesize},
-    reference/.style={box, fill=purple!8, draw=purple!55, dashed, text width=13.20cm, minimum height=0.85cm, font=\footnotesize},
-    claimbox/.style={box, fill=yellow!5, text width=13.20cm, minimum height=1.10cm, font=\footnotesize},
-    edgelabel/.style={fill=white, inner sep=1.5pt, font=\footnotesize},
-    arrow/.style={->, >=Stealth, thick, black!72},
-    transfer/.style={->, >=Stealth, thick, green!45!black},
-    reject/.style={->, >=Stealth, dashed, thick, red!55!black},
-    condition/.style={->, >=Stealth, dashed, thick, purple!65}
-]
+% Test 3b. A proposed transfer and the two independent conditions on it.
+\begin{tikzpicture}[ea plate]
+  \path[use as bounding box] (0,0) rectangle (468,318);
+  \node[ea head] at (0,0) {What passes to a successor?};
+  \node[ea tag,anchor=north east,text=eaRust] at (468,2) {PROPOSED\enspace TEST 3b};
+  \draw[ea rule] (0,19)--(468,19);
+  \node[ea small,anchor=north] at (234,30) {Compare against the declared Core $c^{(v)}$ and the archive of source-linked traces and graphs.};
+  \draw[ea read] (234,45)--(234,58);
+  \foreach \x/\k in {56/k,412/k+1}{
+    \draw[eaInk,fill=eaMist] (\x,81) circle (20.5);
+    \node[anchor=center,font=\large] at (\x,81) {$S^{(\k)}$};
+  }
+  \begin{scope}[shift={(234,81)}]
+    \draw[ea etch,fill=eaMist] (-19,-15) rectangle (9,18);
+    \draw[ea etch,fill=white] (-16,-18) rectangle (12,15);
+    \foreach \j/\k in {-13/4,-9/8,-5/5,-1/8,3/2,7/0,11/7}
+       \draw[ea etch] (-12,\j)--(\k,\j);
+    \draw[eaInk,line width=3.5pt] (13,6)--(23,16);
+    \draw[eaTeal,fill=eaWash,line width=1.6pt] (6,-1) circle (10.4);
+    \draw[eaTeal] (-1,-5)--(10,-5) (-2,-1)--(13,-1) (-1,3)--(6,3);
+  \end{scope}
+  \draw[ea flow] (87,81)--(204,81);
+  \draw[ea flow,draw=eaTeal] (264,81)--(381,81);
+  \node[anchor=south,align=center,ea small] at (145,75) {Trace, graph change\\and source links};
+  \node[anchor=south,align=center,ea small] at (323,75) {Train on accepted\\material};
+  \draw[ea flow,draw=eaRust,rounded corners=3pt] (210,93)--(210,103)--(92,103)--(77,93);
+  \node[ea small,anchor=center,text=eaRust,fill=white,inner xsep=4pt] at (144,103) {Regenerate};
+  \draw[eaRust,line width=.7pt] (264,93)--(264,103)--(285,103);
+  \draw[eaRust,line width=1.6pt] (285,100)--(285,106);
+  \node[ea small,anchor=west,text=eaRust] at (291,103) {Exclude};
+  \node[anchor=north] at (56,117) {\textbf{Student as Teacher}};
+  \node[anchor=north] at (234,117) {\textbf{Human and external review}};
+  \node[anchor=north] at (412,117) {\textbf{Successor}};
 
-    \node[reference] (reference) at (0, 2.20) {\textbf{Declared audit reference:} versioned Reader Core $c^{(v)}$ + source-linked trace/graph archive};
+  \draw[ea rule] (0,141)--(468,141);
+  \node[ea head] at (0,154) {What would count as self-improvement?};
+  \node[ea tag,anchor=north east,text=eaRust] at (468,156) {UNTESTED};
+  \node[ea tag] at (0,179) {CONTINUITY};
+  \node[ea small] at (0,194) {The successor retains the orientation or revises\\it through the agreed process. The substance of\\the handoff remains available.};
+  \node[ea tag] at (242,179) {GAIN AT MATCHED COST};
+  \node[ea small] at (242,194) {The successor improves on a preregistered test of\\capability, trace quality or when to pause for a\\Thought Moment.};
 
-    % Symmetric transfer row.
-    \node[genbox]      (genk)     at (-5.55, 0) {Candidate Student\\$S^{(k)}$};
-    \node[artifactbox] (artifact) at (-1.85, 0) {Candidate handoff artifact\\\footnotesize source-linked trace, graph delta, provenance};
-    \node[gatebox]     (gate)     at (1.85, 0) {Governed audit gate\\\footnotesize inspect and compare\\accept, reject, or regenerate};
-    \node[genbox]      (next)     at (5.55, 0) {Candidate successor\\$S^{(k+1)}$};
-    \draw[arrow] (genk) -- (artifact);
-    \draw[transfer] (artifact) -- (gate);
-    \draw[transfer] (gate) -- node[edgelabel, above, text=green!45!black] {train} (next);
-    \draw[condition] (reference.south -| gate) -- node[edgelabel, right=3pt, text=purple!65] {compare against} (gate.north);
-
-    % A dedicated U-return keeps rejection separate from the comparison band.
-    \draw[reject, rounded corners=5pt] (gate.south) -- (1.85, -1.52) -- (-1.85, -1.52) -- (artifact.south);
-    \node[edgelabel, text=red!55!black] at (0, -1.52) {reject / regenerate};
-
-    % One comparison parents two separately reported deltas.
-    \node[font=\footnotesize, text=black!75] at (0, -2.38) {\textbf{Preregistered comparison:} $S^{(k)}$ vs. $S^{(k+1)}$};
-    \draw[gray!50, line width=0.7pt] (-3.05, -2.62) -- (-3.05, -2.88);
-    \draw[gray!50, line width=0.7pt] (3.05, -2.62) -- (3.05, -2.88);
-    \node[deltabox] (continuity) at (-3.05, -3.72) {\textbf{Continuity and handoff $\Delta$}\\Intended orientation is preserved or governably revised, and material handoff content remains available.};
-    \node[deltabox] (improvement) at (3.05, -3.72) {\textbf{Improvement $\Delta$}\\Matched-cost gain on a preregistered capability, trace-quality, or Thought-Moment allocation endpoint.};
-
-    \node[box, fill=white, minimum width=1.1cm, minimum height=0.70cm, font=\footnotesize\bfseries] (and) at (0, -5.15) {AND};
-    \draw[arrow] (continuity) -- (and);
-    \draw[arrow] (improvement) -- (and);
-
-    \node[claimbox] (boundary) at (0, -6.42) {\textbf{Composite claim remains untested.} Continuity alone = inheritance; gain alone = improvement; only both support the Reader-Anchored loop.};
-    \draw[arrow] (and) -- (boundary);
-
-\end{tikzpicture}
+  % Rows are continuity, columns are gain. Only one cell warrants both.
+  \draw[ea rule] (0,239)--(468,239) (0,264)--(468,264)
+    (0,289)--(468,289) (0,314)--(468,314);
+  \fill[eaWash] (299,289.5) rectangle (468,313.5);
+  \node[ea tag,anchor=west] at (0,251.5) {OUTCOME};
+  \node[anchor=west] at (0,276.5) {\textbf{No continuity}};
+  \node[anchor=west] at (0,301.5) {\textbf{Continuity}};
+  \node[anchor=center] at (207,251.5) {\textbf{No gain}};
+  \node[anchor=center] at (383,251.5) {\textbf{Gain}};
+  \node[anchor=center] at (207,276.5) {Neither};
+  \node[anchor=center] at (383,276.5) {Improvement alone};
+  \node[anchor=center] at (207,301.5) {Inheritance alone};
+  \node[anchor=center,text=eaTeal] at (383,301.5) {\textbf{Both conditions met}};
+\end{tikzpicture}%

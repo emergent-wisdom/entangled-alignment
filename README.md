@@ -23,7 +23,7 @@ trained.
 
 ## The later Kafka readings
 
-Explore the two later readings of *The Metamorphosis* in your browser:
+Explore the October and November readings of *The Metamorphosis* in your browser.
 
 - **Understanding Graph (October 2026):** [interactive graph](https://emergentwisdom.org/entangled-alignment/?project=metamorphosis) · [reading records](results/kafka-2026-10/understanding-graph-reading/).
 - **Meaning Model (November 2026):** [interactive model](https://emergentwisdom.org/meaning-model/metamorphosis-reading/) · [reading records](results/kafka-2026-10/meaning-model-reading/).
@@ -32,6 +32,11 @@ The [archive](results/kafka-2026-10/) includes their stores, Reader thoughts,
 source edition, run settings, prompts and the checks
 reported in the paper. Its README explains how to inspect the records and
 which parts of the original execution environment are not included.
+
+The [December paper](paper/entangled-alignment.pdf) compares two further readings
+by GPT-6.3 Astra using development versions 0.22 and 0.23 of Meaning Model.
+The paper includes excerpts and records the versions and checks in Appendix A.
+The December constructions and review records remain private.
 
 The January stores remain in `projects/`; they have not been replaced by the
 later readings.
@@ -235,14 +240,14 @@ reproduce the original runs byte for byte.
 ## Citing
 
 The DOI below covers all versions and resolves to the latest published one. This
-repository holds the revision of November 22, 2026.
+repository holds the revision of December 12, 2026.
 
 ```bibtex
 @misc{westerberg2026entangled,
   title        = {Entangled Alignment: When Safety Is the Substrate},
   author       = {Westerberg, Henrik},
   year         = {2026},
-  month        = nov,
+  month        = dec,
   publisher    = {Zenodo},
   doi          = {10.5281/zenodo.16440311},
   url          = {https://doi.org/10.5281/zenodo.16440311}

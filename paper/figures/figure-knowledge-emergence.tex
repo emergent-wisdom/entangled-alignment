@@ -1,61 +1,81 @@
-% Figure: Entangled Alignment training path and evidence boundary
-% Layout: a symmetric four-stage Teacher spine, an unobstructed H1 bypass lane,
-% matched status bands, and a separate Student comparison region.
-\begin{tikzpicture}[
-    box/.style={draw=black!70, rounded corners=3pt, align=center, font=\small, line width=0.8pt},
-    stagebox/.style={box, text width=3.10cm, minimum height=2.55cm},
-    sourcebox/.style={stagebox, fill=blue!6},
-    teacherbox/.style={stagebox, fill=green!7, draw=green!45!black},
-    graphbox/.style={stagebox, fill=green!7, draw=green!45!black},
-    carrierbox/.style={stagebox, fill=yellow!8, draw=yellow!45!black},
-    inputbox/.style={box, text width=3.20cm, minimum height=1.10cm},
-    memorybox/.style={inputbox, fill=blue!5},
-    corenode/.style={inputbox, fill=purple!8, draw=purple!55, dashed},
-    studentbox/.style={box, fill=blue!6, draw=blue!55!black, text width=3.85cm, minimum height=2.25cm},
-    comparisonbox/.style={box, fill=gray!7, text width=3.85cm, minimum height=2.25cm},
-    banner/.style={box, text width=12.40cm, minimum height=0.85cm, font=\footnotesize},
-    edgelabel/.style={fill=white, inner sep=1.5pt, font=\scriptsize},
-    arrow/.style={->, >=Stealth, thick, black!72},
-    readarrow/.style={->, >=Stealth, dashed, thick, gray!65},
-    condition/.style={->, >=Stealth, dashed, thick, purple!65},
-    bypass/.style={->, >=Stealth, dashed, thick, gray!65}
-]
+% Full Teacher step above, proposed Student experiment below.
+\begin{tikzpicture}[ea plate]
+  \path[use as bounding box] (0,0) rectangle (468,386);
+  \node[ea head] at (0,0) {Teacher\enspace\textnormal{\emph{Synthetic Metacognitive Reading}}};
+  \node[ea tag,text=eaTeal,anchor=north east] at (468,2) {PARTIAL EVIDENCE\enspace C0};
+  \draw[ea rule] (0,18)--(468,18);
 
-    % Teacher-side construction on a regular four-column spine.
-    \node[sourcebox]  (source)  at (-6.0, 0) {Ordered source span\\$x_t$\\\footnotesize + source provenance};
-    \node[teacherbox] (update)  at (-2.0, 0) {Synthetic reader update\\\footnotesize $u_t\sim q_\phi(\cdot\mid x_{\leq t},$\\$g_{t-1},c)$};
-    \node[graphbox]   (graph)   at (2.0, 0) {Updated graph state\\\footnotesize $g_t=F(g_{t-1},x_t,u_t,$\\$\operatorname{prov}(x_t))$\\\scriptsize optional H2 path; feeds next step};
-    \node[carrierbox] (carrier) at (6.0, 0) {Specified carrier $z$\\\footnotesize source + update\\+ optional $\Delta g_t$\\\scriptsize not yet frozen};
-    \draw[arrow] (source) -- (update);
-    \draw[arrow] (update) -- (graph);
-    \draw[arrow] (graph) -- (carrier);
+  % A page, an annotation and an addressable graph change.
+  \begin{scope}[shift={(65,44)}]
+    \foreach \x/\y in {-7/-4,-3/-2,1/0}{
+      \draw[fill=white,ea etch] (\x-11,\y-13) rectangle (\x+11,\y+15);
+    }
+    \fill[eaPaper] (-8,-1) rectangle (10,6);
+    \foreach \i/\j in {-9/3,-6/9,-3/8,0/9,3/7,6/9,9/4}
+      \draw[ea etch] (-7,\i)--(\j,\i);
+    \draw[eaRust,line width=1.1pt] (16,-1)--(14,-1)--(14,6)--(16,6);
+  \end{scope}
+  \begin{scope}[shift={(230,44)}]
+    \draw[fill=eaWash,draw=eaTeal] (-20,-15) rectangle (15,14);
+    \foreach \i/\j in {-10/0,-5/8,0/5,5/-3,10/-8}
+      \draw[eaTeal,ea etch] (-15,\i)--(\j,\i);
+    \begin{scope}[shift={(11,2)},rotate=39]
+      \draw[eaTeal,fill=white] (-3,-15)--(3,-15)--(3,10)--(0,17)--(-3,10)--cycle;
+      \draw[eaTeal,fill=eaTeal] (-1.6,14)--(1.6,14)--(0,17)--cycle;
+      \draw[eaTeal,ea etch] (-3,-10)--(3,-10) (-3,-8)--(3,-8)
+        (-3,10)--(3,10) (0,-8)--(0,10);
+    \end{scope}
+  \end{scope}
+  \begin{scope}[shift={(393,44)}]
+    \draw[eaSlate] (-25,-9)--(-8,-15)--(4,-2)--(-7,12)--(-22,6)--(-25,-9)--(4,-2);
+    \draw[eaTeal,line width=1.1pt] (4,-2)--(23,-10) (-7,12)--(20,11)--(4,-2);
+    \foreach \x/\y in {-25/-9,-8/-15,4/-2,-7/12,-22/6}
+      \draw[fill=white] (\x,\y) circle (3.3);
+    \foreach \x/\y in {23/-10,20/11} \fill[eaTeal] (\x,\y) circle (3.6);
+  \end{scope}
+  \draw[ea flow] (101,44)--(193,44);
+  \draw[ea flow] (269,44)--(350,44);
+  \node[anchor=north,align=center] at (65,71) {\textbf{Read through $x_t$}\\Keep the order and the\\source of each passage.};
+  \node[anchor=north,align=center] at (230,71) {\textbf{Write an update $\boldsymbol{u_t}$}\\Use the prior graph $g_{t-1}$\\and the Reader Core $c$.};
+  \node[anchor=north,align=center] at (393,71) {\textbf{Revise the graph}\\The new state $g_t$ informs\\the next reading step.};
 
-    % Matched optional inputs above the two stages they affect.
-    \node[corenode]  (core)  at (-2.0, 2.55) {Reader Core $c$\\\footnotesize optional H3 reference};
-    \node[memorybox] (prior) at (2.0, 2.55) {Prior graph state $g_{t-1}$\\\footnotesize optional H2 memory};
-    \draw[condition] (core) -- (update);
-    \draw[readarrow] (prior) -- (graph);
-    \draw[readarrow, rounded corners=4pt] (prior.west) -- (-0.15, 2.55) |- (update.north east);
+  \node[ea tag] at (0,122) {FULL PATH};
+  \node at (84,120) {$u_t\sim q_\phi(\cdot\mid x_{\leq t},g_{t-1},c)$};
+  \node at (245,120) {$g_t=F(g_{t-1},x_t,u_t,\operatorname{prov}(x_t))$};
+  \node[ea tag] at (0,146) {MINIMAL H1};
+  \node[ea small] at (84,144) {Keep earlier updates in context. Omit the graph and the Reader Core.};
+  \fill[eaWash] (0,166) rectangle (468,193);
+  \node[ea tag,text=eaTeal] at (9,176) {ON RECORD};
+  \node[ea small] at (84,175) {Teachers have produced source-linked graphs, synthesized thoughts and prose.};
+  \draw[eaTeal,line width=1pt] (0,193)--(468,193);
 
-    % The graph-free H1 ablation has its own lane and cannot collide with the
-    % evidence banner below it.
-    \draw[bypass, rounded corners=5pt] (update.south) -- (-2.0, -1.62) -- (6.0, -1.62) -- (carrier.south);
-    \node[edgelabel, text=gray!70] at (2.0, -1.62) {graph-free H1 arm};
+  \node[ea head] at (0,208) {Student\enspace\textnormal{\emph{Chronological Metacognitive Pretraining}}};
+  \node[ea tag,text=eaRust,anchor=north east] at (468,210) {UNTESTED};
+  \node[ea tag] at (0,239) {SEQUENCE $z$};
+  \foreach \x/\t in {84/1,184/2}{
+    \fill[eaMist] (\x,232) rectangle ++(24,20);
+    \fill[eaWash] (\x+26,232) rectangle ++(24,20);
+    \draw[ea rule,dashed] (\x+52,232) rectangle ++(34,20);
+    \node[anchor=center] at (\x+12,242) {$x_{\t}$};
+    \node[anchor=center,text=eaTeal] at (\x+38,242) {$u_{\t}$};
+    \node[anchor=center] at (\x+69,242) {$\Delta g_{\t}$};
+  }
+  \node[anchor=center] at (284,242) {$\cdots$};
+  \node[ea small,anchor=west] at (309,242) {Graph changes are optional.};
+  \node[ea tag] at (0,268) {TRAIN $p_\theta$};
+  \node[ea small] at (84,267) {Fix the sequence, mask and token weights. Train the Student to predict the next token.};
 
-    \node[banner, fill=green!7, draw=green!45!black] at (0, -2.55) {\textbf{Current evidence (partial C0):} source-linked Teacher graph, synthesis, and prose artifacts; no frozen training-ready carrier.};
-    \draw[dashed, gray!70] (-8.0, -3.30) -- (8.0, -3.30);
-    \node[edgelabel, font=\scriptsize\bfseries, text=black!70] at (0, -3.30) {evidence boundary};
-
-    % Student work is deliberately isolated below the evidence boundary.
-    \node[comparisonbox] (tests) at (-2.85, -4.75) {Preregistered comparisons\\\footnotesize H1 trace value; H2 memory;\\H3 stability};
-    \node[studentbox] (student) at (2.85, -4.75) {Candidate Student $p_\theta$\\\footnotesize masked/weighted training};
-    \draw[arrow] (student) -- node[edgelabel, above] {evaluate} (tests);
-
-    % The training edge crosses the boundary on an inset rail. Starting from
-    % the carrier's lower edge keeps the route away from the figure boundary.
-    \draw[arrow, rounded corners=5pt] ([xshift=0.80cm]carrier.south) -- (6.80, -2.00) -- (6.80, -4.75) -- (student.east);
-    \node[edgelabel, anchor=east] at (6.60, -3.90) {train on $z$};
-
-    \node[banner, fill=red!4, draw=red!45!black] at (0, -6.65) {\textbf{Untested Student effects:} learning, stable orientation, safety improvement, and removal resistance.};
-
-\end{tikzpicture}
+  \draw[ea rule] (0,289)--(468,289);
+  \node[ea head,fill=white,inner xsep=7pt,anchor=center] at (234,289) {Comparisons to preregister};
+  \begin{scope}[shift={(0,10)}]
+  \node[ea tag] at (0,299) {H1\enspace READER UPDATES};
+  \node[ea tag] at (160,299) {H2\enspace GRAPH MEMORY};
+  \node[ea tag] at (320,299) {H3\enspace CORE TIMING};
+  \node[ea small] at (0,314) {What do updates add beyond\\source text or task rationales?};
+  \node[ea small] at (160,314) {Does the graph improve the\\traces the Teacher writes?};
+  \node[ea small] at (320,314) {Does the stance last longer if we\\interleave the same examples?};
+  \draw[ea rule] (0,346)--(468,346);
+  \node[ea tag,text=eaRust] at (0,360) {C4\enspace SAFETY};
+  \node[ea small] at (84,359) {At matched capability, is the base model safer before any post-training?};
+  \end{scope}
+\end{tikzpicture}%

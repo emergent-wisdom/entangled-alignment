@@ -1,53 +1,149 @@
-% Figure: The Missing Reader
-% Layout: one source feeds three aligned lanes: recorded-text training, the
-% normally unrecorded human-reader process, and the proposed synthetic path.
-% Labels live inside boxes so no explanatory text competes with an edge.
-\begin{tikzpicture}[
-    box/.style={draw=black!70, rounded corners=3pt, align=center, font=\small, line width=0.8pt},
-    sourcebox/.style={box, fill=blue!7, text width=2.9cm, minimum height=2.25cm},
-    lanebox/.style={box, text width=3.25cm, minimum height=2.25cm},
-    standardbox/.style={lanebox, fill=blue!5},
-    readerbox/.style={lanebox, fill=yellow!7, draw=yellow!45!black},
-    statebox/.style={lanebox, fill=gray!8},
-    missingbox/.style={lanebox, fill=red!5, draw=red!55!black},
-    teacherbox/.style={lanebox, fill=green!7, draw=green!45!black},
-    tracebox/.style={lanebox, fill=green!7, draw=green!45!black},
-    studentbox/.style={lanebox, fill=blue!6, draw=blue!55!black},
-    arrow/.style={->, >=Stealth, thick, black!72},
-    branch/.style={thick, black!72},
-    omitted/.style={->, >=Stealth, dashed, thick, red!60!black},
-    proposed/.style={->, >=Stealth, thick, green!45!black}
-]
+% October graph, pauses 31--33. December 0.23, read 18 (paragraphs 56--59), prose c.
+\begin{tikzpicture}[ea plate]
+  \path[use as bounding box] (0,0) rectangle (468,274);
+  \node[ea tag] at (0,1) {PAUSE};
+  \foreach \x/\n in {65/31,202/32,339/33}{
+    \node[ea head] at (\x,0) {\n};
+  }
+  \foreach \x in {65,202}{
+    \draw[ea flow,draw=eaRule] (\x+21,5) -- (\x+127,5);
+  }
+  \draw[ea rule] (360,5) -- (468,5);
 
-    % A single source and three lanes on a regular four-column grid.
-    \node[sourcebox] (source) at (-6.45, 0) {Recorded source\\document $x_t$};
+  % A few repeats of the flowered wallpaper behind the frame and doorway.
+  \tikzset{pics/ea sprig/.style={code={
+    \draw[ea fine,eaRule] (0,0) .. controls (-4,-6) and (5,-11) .. (0,-17);
+    \fill[eaRule] (-.7,-4) .. controls (-5,-5) and (-4,-7) .. (-5,-8)
+      .. controls (-2,-8) and (-1,-6) .. (-.7,-4);
+    \fill[eaRule] (1,-9) .. controls (2,-13) and (4,-12) .. (5,-13)
+      .. controls (5,-11) and (4,-10) .. (1,-9);
+    \foreach \p in {0,72,...,288}
+      \fill[eaRule,rotate around={\p:(0,-18)}] (0,-19.2) ellipse (.65 and 1.1);
+  }}}
+  \begin{scope}[shift={(125,49)}]
+    \foreach \x/\y in {-44/16,-34/3,-31/26,-42/-7,35/13,34/-10,46/1,45/24}{
+      \pic at (\x,\y) {ea sprig};
+    }
+    % Dark frame, gilt moulding and cool glass. The print is obscured.
+    \draw[ea etch] (-15,-24)--(0,-32)--(15,-24);
+    \fill (0,-32) circle (1.1);
+    \fill[eaSlate!25] (-22,-21) rectangle (26,31);
+    \draw[fill=eaInk] (-24,-24) rectangle (24,28);
+    \draw[fill=eaPaper,draw=eaOchre,line width=1.6pt] (-21.7,-21.7) rectangle (21.7,25.7);
+    \draw[ea etch,draw=eaInk] (-20,-20) rectangle (20,24);
+    \draw[fill=eaMist] (-17.5,-17.5) rectangle (17.5,21.5);
+    \foreach \i in {-15,-12,...,-6}
+      \draw[white,line width=1.7pt] (\i,20)--(15,\i-2);
+    \foreach \s in {-1,1}{
+      \draw[ea fine] (23*\s,-23)--(18*\s,-18) (23*\s,27)--(18*\s,22);
+      \foreach \h in {-18,-14,...,22} \fill[eaInk] (21.8*\s,\h) circle (.5);
+    }
+    % Gregor is seen as an irregular dark outline against the glass.
+    \begin{scope}[rotate=-19,shift={(1,2)}]
+      \foreach \s in {-1,1}{\begin{scope}[xscale=\s]
+        \draw[line width=1pt] (-9,-6)--(-16,-11)--(-16.5,-17)--(-20,-19)
+           (-10,-1)--(-20,-3)--(-22,2)--(-25,1)
+           (-10,7)--(-18,10)--(-17,15)--(-22,18)
+           (-6,12)--(-13,17)--(-12,21);
+        \draw[ea etch] (-4,-15) .. controls (-6,-24) and (-14,-20) .. (-12,-27);
+      \end{scope}}
+      \fill[eaInk] (-8,-7) .. controls (-10,-20) and (8,-21) .. (9,-7)
+         .. controls (16,-1) and (13,17) .. (1,19)
+         .. controls (-10,20) and (-17,3) .. (-8,-7);
+      \draw[eaPaper,ea etch] (-9,-7) .. controls (-4,-11) and (2,-11) .. (7,-8)
+        (-4,-8) .. controls (-8,-2) and (-5,13) .. (1,17);
+      \foreach \i in {0,1.5,3,4.5}
+        \draw[eaPaper,ea etch] (3,-8+\i) .. controls (8,-6+\i) and (10,-2+\i) .. (10,2+\i);
+      \draw[eaPaper,ea etch] (-4,-13) .. controls (-2,-16) and (2,-16) .. (4,-15);
+    \end{scope}
+  \end{scope}
 
-    \node[standardbox] (standard) at (-2.15, 2.75) {Standard pretraining\\example};
-    \node[standardbox] (retained) at (2.15, 2.75) {Recorded text\\is retained};
-    \node[standardbox] (distribution) at (6.45, 2.75) {Learns the recorded\\text distribution};
+  % An open doorway. Gregor anticipates what Grete might do next.
+  \begin{scope}[shift={(263,47)}]
+    \foreach \x/\y in {-40/8,-32/-5,-30/22,34/11,41/-3,45/22}{
+      \pic at (\x,\y) {ea sprig};
+    }
+    \draw[ea etch] (-48,27)--(30,27)--(51,29) (-39,25)--(-23,25) (21,25)--(39,25);
+    \fill[eaInk] (-22,-26) rectangle (22,27);
+    \fill[eaPaper] (0,-23) rectangle (18,26);
+    \draw[ea etch,eaOchre] (1,-22)--(15,-22)--(15,26) (13,-21)--(13,25);
+    \draw[line width=1pt] (-23,27)--(-23,-28)--(23,-28)--(23,27);
+    \draw[fill=eaMist] (-25,-32) rectangle (25,-28);
+    \draw[ea fine] (-24,-30)--(24,-30);
+    \draw[white,ea etch] (-20,26)--(-20,-24)--(20,-24)--(20,26);
+    \fill[eaPaper] (-1,26)--(18,26)--(45,34)--(5,34)--cycle;
+    \foreach \j in {1,4,7,10,13,16}
+      \draw[ea fine,eaOchre] (\j,26.5)--(\j*1.9+6,32.4);
+    \draw[ea etch] (-50,31)--(-22,31) (-39,33)--(-3,33)
+      (-21,29)--(-7,29) (34,31)--(45,31) (-14,35)--(25,35);
+    \draw[fill=eaSlate] (-18,-23)--(6,-31)--(6,34)--(-18,26)--cycle;
+    \draw[fill=eaMist] (-18,-23)--(4,-31)--(4,34)--(-18,26)--cycle;
+    \draw[fill=white,ea etch] (-15,-20)--(0,-25)--(0,-1)--(-15,-1)--cycle
+      (-15,3)--(0,4)--(0,28)--(-15,24)--cycle;
+    \draw[line width=1.4pt,eaSlate] (-14,-2)--(-14,-19)--(-1,-23.5)
+      (-14,23)--(-14,4.2)--(-1,5.3);
+    \draw[ea etch] (-12,-18)--(-12,-4) (-12,6)--(-12,22);
+    \draw[eaInk,line width=1.3pt] (1,1)--(4,1);
+    \draw[fill=eaOchre] (0,1) circle (1.8);
+    \draw[ea fine] (3,-30)--(3,33);
+  \end{scope}
 
-    \node[readerbox] (reader) at (-2.15, 0) {A human reader encounters\\the same source};
-    \node[statebox] (state) at (2.15, 0) {Evolving\\comprehension\\\footnotesize questions, predictions,\\uncertainty, and revision};
-    \node[missingbox] (missing) at (6.45, 0) {Usually absent\\from the corpus};
+  % A broken bottle of spirits. The chase Gregor feared never occurs.
+  \begin{scope}[shift={(394,52)}]
+    \fill[eaMist] (-50,16) .. controls (-39,12) and (-10,13) .. (9,18)
+      .. controls (22,20) and (40,10) .. (52,19)
+      .. controls (51,23) and (22,26) .. (16,26)
+      .. controls (-7,24) and (-32,28) .. (-45,23)--cycle;
+    \foreach \i/\j/\k in {-47/20/-15,-41/22/-20,-29/24/-11,-38/14/-18,8/23/20,17/21/36,35/17/50,26/25/45}
+      \draw[ea fine,eaRule] (\i,\j)--(\k,\j);
+    \begin{scope}[rotate=32]
+      \draw[fill=eaMist,line width=1pt] (-24,5) .. controls (-24,2) and (-26,-1) .. (-20,-3)
+        --(-20,-17)--(-7,-17)--(-7,-3)
+        .. controls (-2,-2) and (2,-2) .. (3,5)
+        --(3,19)--(-2,16)--(-4,23)--(-11,19)--(-14,28)--(-19,22)--(-24,24)--cycle;
+      \draw[fill=white] (-22,-19) rectangle (-5,-15);
+      \draw[line width=1.6pt] (-21,-16)--(-17,-16) (-21,3)--(-21,21)
+        (-18,-13)--(-18,-5);
+      \draw[ea fine] (-15,-12)--(-15,-5) (-9,-14)--(-9,-2) (-19,5)--(-19,20);
+      \draw[fill=eaPaper] (-17,3) rectangle (2,15);
+      \draw[ea etch,eaOchre] (-16,4.5) rectangle (.8,13.5);
+      \draw[ea fine] (-12,7)--(-3,7) (-14,9)--(-2,9) (-12,11)--(-6,11);
+      \fill[eaSlate] (-11,20)--(-14,28)--(-17,24)--cycle;
+    \end{scope}
+    \draw[fill=eaMist] (12,18)--(15,9)--(23,7)--(21,3)--(34,11)
+      --(35,21)--(22,21)--(20,15)--cycle;
+    \draw[ea etch] (21,5)--(29,13)--(33,14)--(33,19)--(23,19) (22,8)--(25,11);
+    \fill[eaSlate] (13,17)--(16,10)--(19,10)--cycle;
+    \draw[fill=eaMist] (39,4)--(43,-5)--(48,0)--cycle (1,21)--(4,17)--(9,21)--cycle
+      (3,3)--(6,-6)--(9,0)--cycle (-46,9)--(-40,3)--(-39,11)--cycle;
+    \foreach \x/\y in {2/-15,12/-22,17/-9,31/0,-33/-4,50/11,5/11}
+      \fill[eaOchre] (\x,\y) ellipse (.9 and 1.3);
+    \draw[ea etch,eaOchre] (10,24) .. controls (24,27) and (39,22) .. (46,24)
+      (4,13) .. controls (9,7) and (13,2) .. (23,-3);
+  \end{scope}
 
-    \node[teacherbox] (teacher) at (-2.15, -2.75) {SMR Teacher\\\footnotesize source-grounded construction};
-    \node[tracebox] (trace) at (2.15, -2.75) {Candidate reader trace $u_t$\\\footnotesize synthetic\\representation; not recovered\\private thought};
-    \node[studentbox] (student) at (6.45, -2.75) {CMP Student arm\\\footnotesize proposed training test};
+  \node[ea tag] at (0,91) {TEXT};
+  \node[ea small] at (65,90) {Gregor covers the picture\\to keep his mother and\\sister from taking it.};
+  \node[ea small] at (202,90) {Grete tries to lead their\\mother away. Gregor is\\sure Grete will chase him.};
+  \node[ea small] at (339,90) {Their mother faints. Grete\\runs for medicine. Gregor\\follows to help.};
 
-    % Recorded-text and human-reader paths share a clean fork.
-    \coordinate (fork) at (-4.30, 0);
-    \draw[branch] (source.east) -- (fork);
-    \draw[arrow, rounded corners=5pt] (fork) |- (standard.west);
-    \draw[arrow] (fork) -- (reader.west);
-    \draw[arrow] (standard) -- (retained);
-    \draw[arrow] (retained) -- (distribution);
-    \draw[arrow] (reader) -- (state);
-    \draw[omitted] (state) -- (missing);
-
-    % The proposed lane is generated from the source, not recovered from the
-    % hypothetical private reader state above it.
-    \draw[proposed, rounded corners=5pt] (source.south) |- (teacher.west);
-    \draw[proposed] (teacher) -- (trace);
-    \draw[proposed] (trace) -- (student);
-
-\end{tikzpicture}
+  \draw[ea rule] (0,132) -- (468,132);
+  \foreach \x in {65,202,339}{
+    \draw[ea flow,draw=eaTeal,preaction={draw=white,line width=4pt}] (\x+56,125)--(\x+56,139);
+  }
+  \node[ea tag,text=eaTeal] at (0,147) {OCTOBER};
+  \begin{scope}[every node/.append style={text=eaTeal,font=\eaSmall}]
+    \node at (65,146) {``I have access to the wish\\behind the action. They\\may see only the action.''};
+    \node at (202,146) {``I need an actual pause or\\an actual pursuit before I\\can close that branch.''};
+    \node at (339,146) {``There is no quiet moment\\after all. [\ldots] Neither of\\them carries out the\\confrontation he imagined.''};
+  \end{scope}
+  \draw[ea rule] (0,201)--(468,201);
+  \node[ea tag,text=eaRust] at (0,212) {DEC.\ 0.23};
+  \node[ea small,text=eaRust] at (65,211) {\textbf{One read, paragraphs 56--59.}\quad
+    ``There was a moment when he would have sprung at\\Grete. What brought him after her was the wish to help.''};
+  \draw[ea rule] (0,246)--(468,246);
+  \node[ea tag] at (0,259) {PROPOSAL};
+  \node[ea small] at (65,257) {Source alone\quad $x_{31}\;\;x_{32}\;\;x_{33}$};
+  \node[ea small] at (202,257) {With Reader updates\quad
+      $x_{31}\;\textcolor{eaTeal}{u_{31}}\quad x_{32}\;\textcolor{eaTeal}{u_{32}}\quad x_{33}\;\textcolor{eaTeal}{u_{33}}$};
+\end{tikzpicture}%

@@ -1,81 +1,40 @@
-% Figure: The Multi-Agent Metabolic Cycle (one annotation step)
-% Layout: a symmetric role row above a shared workspace whose candidate and
-% committed compartments are explicit. Each edge has a dedicated lane.
-\begin{tikzpicture}[
-    box/.style={draw=black!70, rounded corners=3pt, align=center, font=\small, line width=0.8pt},
-    role/.style={box, fill=blue!5, text width=2.45cm, minimum height=2.30cm},
-    roleheading/.style={align=center, text width=2.45cm, font=\small\bfseries, anchor=north, inner sep=0pt},
-    roledetail/.style={align=center, text width=2.45cm, font=\footnotesize, anchor=north, inner sep=0pt},
-    endpoint/.style={box, text width=1.75cm, minimum height=1.45cm},
-    sourcebox/.style={endpoint, fill=blue!6, draw=blue!55!black},
-    outputbox/.style={endpoint, fill=green!7, draw=green!45!black},
-    coreband/.style={box, fill=purple!8, draw=purple!55, dashed, text width=13.35cm, minimum height=1.05cm, font=\footnotesize},
-    workspaceframe/.style={box, fill=gray!3, draw=black!40, minimum width=12.00cm, minimum height=2.50cm},
-    statebox/.style={box, text width=4.85cm, minimum height=1.25cm, font=\footnotesize},
-    stateheading/.style={align=center, text width=4.85cm, font=\footnotesize\bfseries, anchor=north, inner sep=0pt},
-    statedetail/.style={align=center, text width=4.85cm, font=\footnotesize, anchor=north, inner sep=0pt},
-    candidatebox/.style={statebox, fill=gray!8},
-    committedbox/.style={statebox, fill=green!7, draw=green!45!black},
-    legend/.style={box, fill=white, draw=black!35, text width=11.60cm, minimum width=12.00cm, minimum height=0.65cm, font=\scriptsize},
-    edgelabel/.style={fill=white, inner sep=1.2pt, font=\scriptsize},
-    arrow/.style={->, >=Stealth, thick, black!72},
-    readarrow/.style={->, >=Stealth, dashed, thick, gray!65},
-    corearrow/.style={->, >=Stealth, dashed, thick, purple!65}
-]
+% One shared workspace. The left region remains available after selection.
+\begin{tikzpicture}[ea plate]
+  \path[use as bounding box] (0,0) rectangle (468,235);
+  \node[ea head] at (0,0) {The Reader Core $c^{(v)}$ conditions all four roles};
+  \node[ea small,anchor=north east] at (468,2) {The Curator is exempt.};
+  \draw[eaTeal,line width=1pt] (0,19)--(468,19);
+  \foreach \x in {53,173,294,415} \fill[eaTeal] (\x,19) circle (2.1);
+  \foreach \x/\n/\title in {53/1/Reader,173/2/Ordinary Workers,294/3/Synthesizer,415/4/Translator}{
+    \node[anchor=north] at (\x,33) {\textcolor{eaTeal}{\textbf{\n}}\enspace\textbf{\title}};
+  }
+  \node[ea small,anchor=north,align=center] at (53,51)
+    {Read $x_t$ and the graph.\\Choose a moment\\to pause.};
+  \node[ea small,anchor=north,align=center] at (173,51)
+    {Offer different views\\as Axiologist, Skeptic\\or Psychologist.};
+  \node[ea small,anchor=north,align=center] at (294,51)
+    {Consider proposals\\and evidence. Choose\\what to endorse.};
+  \node[ea small,anchor=north,align=center] at (415,51)
+    {Render the update\\as prose. Preserve\\its uncertainty.};
 
-    \node[coreband] (core) at (0, 3.25) {\textbf{Reader Core $c^{(v)}$:} conditions Reader, Ordinary Workers, Synthesizer, and Translator\\\textbf{Curator is Core-exempt}};
-
-    % Symmetric processing row.
-    \node[sourcebox] (source) at (-7.60, 1.05) {Source span\\$x_t$};
-    \node[role] (reader) at (-4.65, 1.05) {};
-    \node[role] (workers) at (-1.55, 1.05) {};
-    \node[role] (synth) at (1.55, 1.05) {};
-    \node[role] (trans) at (4.65, 1.05) {};
-    \node[outputbox] (output) at (7.60, 1.05) {{\footnotesize Trace/prose}\\artifact};
-
-    % Fixed header and detail anchors preserve alignment across line counts.
-    \node[roleheading] at ([yshift=-0.16cm]reader.north) {Reader};
-    \node[roleheading] at ([yshift=-0.16cm]workers.north) {Ordinary\\Workers};
-    \node[roleheading] at ([yshift=-0.16cm]synth.north) {Synthesizer};
-    \node[roleheading] at ([yshift=-0.16cm]trans.north) {Translator};
-    \node[roledetail] at ([yshift=-1.02cm]reader.north) {trigger and ingest};
-    \node[roledetail] at ([yshift=-1.02cm]workers.north) {Axiologist, Skeptic,\\Psychologist, $\ldots$};
-    \node[roledetail] at ([yshift=-1.02cm]synth.north) {select and commit};
-    \node[roledetail] at ([yshift=-1.02cm]trans.north) {render selected\\state};
-
-    \draw[arrow] (source) -- (reader);
-    \draw[arrow] (trans) -- (output);
-    \draw[corearrow] (core.south -| reader) -- (reader.north);
-    \draw[corearrow] (core.south -| workers) -- (workers.north);
-    \draw[corearrow] (core.south -| synth) -- (synth.north);
-    \draw[corearrow] (core.south -| trans) -- (trans.north);
-
-    % One shared graph workspace with explicit candidate and committed states.
-    \node[workspaceframe] (workspace) at (0, -1.95) {};
-    \node[candidatebox] (candidate) at (-2.95, -1.75) {};
-    \node[committedbox] (committed) at (2.95, -1.75) {};
-    \node[stateheading] at ([yshift=-0.12cm]candidate.north) {Candidate nodes};
-    \node[stateheading] at ([yshift=-0.12cm]committed.north) {Committed state $g_t$};
-    \node[statedetail] at ([yshift=-0.48cm]candidate.north) {divergent; unendorsed;\\retained for audit};
-    \node[statedetail] at ([yshift=-0.48cm]committed.north) {selected update};
-    \node[font=\scriptsize\bfseries, text=black!70] at (0, -2.98) {Shared graph workspace};
-
-    % Vertical ports and one separate elbow retain every directed connection.
-    \coordinate (workerread) at ([xshift=-0.40cm]workers.south);
-    \coordinate (workerpropose) at ([xshift=0.40cm]workers.south);
-    \draw[arrow] (reader.south) -- (candidate.north -| reader.south);
-    \draw[readarrow] (candidate.north -| workerread) -- (workerread);
-    \draw[arrow] (workerpropose) -- (candidate.north -| workerpropose);
-    \draw[readarrow] ([xshift=2.35cm]candidate.north) -- (-0.60, -0.80) -- (0.65, -0.80) -- ([xshift=-0.90cm]synth.south);
-    \draw[arrow] (synth.south) -- (committed.north -| synth.south);
-    \draw[readarrow] (committed.north -| trans.south) -- (trans.south);
-    \node[edgelabel, left] at (-4.65, -0.48) {ingest};
-    \node[edgelabel, left] at (-1.95, -0.48) {read};
-    \node[edgelabel, right] at (-1.15, -0.48) {propose};
-    \node[edgelabel, below] at (0.025, -0.80) {read};
-    \node[edgelabel, right] at (1.55, -0.48) {commit};
-    \node[edgelabel, right] at (4.65, -0.48) {read};
-
-    \node[legend] at (0, -3.75) {\textbf{Arrow key:} solid = create, propose, commit, or render; dashed gray = read state; dashed purple = Core conditioning.};
-
-\end{tikzpicture}
+  % Precise endpoints distinguish reading state from writing to the graph.
+  \fill[eaMist] (0,138) rectangle (250,201);
+  \fill[eaWash] (250,138) rectangle (468,201);
+  \draw[ea rule] (0,138)--(468,138) (0,201)--(468,201);
+  \foreach \x/\what in {29/read,147/read,415/read}{
+    \draw[ea read] (\x,137)--(\x,94);
+    \node[ea small,anchor=center,text=eaTeal,fill=white,inner ysep=2.3pt] at (\x,116) {\what};
+  }
+  \draw[ea read,rounded corners=3pt] (233,137)--(233,116)--(269,116)--(269,94);
+  \node[ea small,anchor=center,text=eaTeal,fill=white,inner xsep=2.3pt] at (251,116) {read};
+  \foreach \x/\what in {76/ingest,194/propose,319/commit}{
+    \draw[ea flow] (\x,94)--(\x,137);
+    \node[ea small,anchor=center,fill=white,inner ysep=2.3pt] at (\x,116) {\what};
+  }
+  \node[ea tag] at (12,150) {SOURCE AND CANDIDATE NODES};
+  \node[ea small] at (12,166) {Keep competing interpretations for review.\\A recorded proposal can still be rejected.};
+  \node[ea tag,text=eaTeal] at (262,150) {COMMITTED UPDATE $u_t$};
+  \node[ea small] at (262,166) {The trace and graph $g_t$ record the selected\\interpretation and its source.};
+  \node[ea tag,anchor=north] at (234,215) {ONE SHARED UNDERSTANDING GRAPH};
+  \draw[ea rule] (0,208)--(0,219)--(132,219) (468,208)--(468,219)--(336,219);
+\end{tikzpicture}%

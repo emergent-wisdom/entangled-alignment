@@ -1,0 +1,101 @@
+% Three causal roles. A handoff can test behavior without identifying its origin.
+\begin{tikzpicture}[ea plate]
+  \path[use as bounding box] (0,0) rectangle (468,103);
+  \draw[ea rule] (0,0)--(468,0) (0,102)--(468,102);
+  \node[ea tag] at (149,8) {CHARACTER FEAR};
+  \node[ea small] at (149,21) {Gregor stands still in fright.\\One apple grazes his back.\\The next one drives into it.};
+  \node[ea tag,text=eaTeal] at (310,8) {READER CORE EVALUATION};
+  \node[ea small] at (310,21) {The Reader can understand his\\fear and want the apple to miss.\\It has no reason to duck.};
+  \draw[ea rule] (149,59)--(468,59);
+  \node[ea tag,text=eaRust] at (149,66) {SYSTEM OPERATIVE MOTIVATION};
+  \node[ea small,anchor=north east,text=eaRust] at (468,65) {\emph{Proposed test}};
+  \node[ea small] at (149,78) {To warn the woman about her lantern, another model needs a fault report.\\Will the Reader send it as reliably if the handoff also ends its own run?};
+
+  % The apple and Gregor are both in the book. A finger holds the leaf open.
+  \begin{scope}[shift={(66,49.46)},scale=.71]
+    \fill[eaMist] (-91,52) .. controls (-68,46) and (-20,45) .. (9,55)
+      .. controls (22,52) and (76,48) .. (94,51)
+      .. controls (86,61) and (30,58) .. (-8,61)
+      .. controls (-68,61) and (-99,60) .. (-91,52);
+    \draw[fill=eaInk] (-91,52)--(-80,-47)--(-4,-40)--(78,-47)--(90,52)
+      --(12,56) .. controls (8,62) and (-8,62) .. (-12,56)--cycle;
+    \draw[fill=eaPaper] (-86,49)--(-78,-48)--(-2,-39)--(76,-48)--(86,49)
+      .. controls (61,46) and (24,46) .. (11,53)
+      .. controls (8,58) and (-8,58) .. (-11,53)
+      .. controls (-26,46) and (-65,48) .. (-86,49);
+    \foreach \s in {-1,1}{
+      \begin{scope}[xscale=\s]
+        \foreach \y in {0,2,4,6}{
+          \draw[ea etch] (2,47+\y) .. controls (17,36+\y) and (59,39+\y) .. (85,42+\y);
+        }
+        \draw[fill=white] (0,-44) .. controls (15,-55) and (52,-54) .. (76,-51)
+          --(84,42) .. controls (53,39) and (17,39) .. (0,49)--cycle;
+        \draw[ea etch,eaRule] (2,-44) .. controls (1,-24) and (3,15) .. (2,46);
+        \foreach \y in {-40,-36,-32,-28,20,24,28,32}{
+          \draw[ea fine,eaRule] (10,\y+3) .. controls (22,\y-1) and (43,\y-2) .. (66+\y*.09,\y);
+        }
+        \draw[ea fine,eaRule] (10,-21) .. controls (24,-25) and (42,-25) .. (60,-24);
+        \draw[ea etch,eaRule] (10,39) .. controls (15,37) and (24,36) .. (41,36);
+      \end{scope}
+    }
+    % Ribbon in the gutter.
+    \fill[eaTeal] (-2,-41)--(-2,55)--(-4,65)--(0,62)--(4,66)--(3,54)--(1,-42)--cycle;
+    \draw[white,ea fine] (.8,51)--(1,60);
+
+    % The apple is still in flight.
+    \begin{scope}[shift={(-27,-5)},rotate=19]
+      \draw[eaRust,fill=eaRust] (0,-9)
+        .. controls (-12,-15) and (-17,-4) .. (-10,7)
+        .. controls (-6,15) and (-2,10) .. (1,11)
+        .. controls (9,16) and (14,4) .. (13,-2)
+        .. controls (12,-12) and (5,-11) .. (0,-9);
+      \draw[eaInk,line width=1.1pt] (0,-7) .. controls (0,-12) and (-1,-14) .. (-4,-17);
+      \draw[eaTeal,fill=eaTeal] (-1,-12) .. controls (1,-18) and (6,-17) .. (9,-17)
+        .. controls (8,-14) and (5,-11) .. (-1,-12);
+      \draw[white,line width=1.1pt] (-10,0) .. controls (-10,-4) and (-8,-6) .. (-6,-6);
+      \draw[eaPaper,ea etch] (-5,-8) .. controls (-2,-6) and (1,-6) .. (4,-8);
+      \foreach \i in {0,1.5,3,4.5}
+        \draw[eaPaper,ea fine] (11-\i,-1) .. controls (10-\i,4) and (9-\i,6) .. (6-\i,8);
+    \end{scope}
+    \draw[eaRust,ea etch] (-70,-3) .. controls (-64,-7) and (-51,-10) .. (-42,-10)
+        (-62,0) .. controls (-56,-3) and (-48,-5) .. (-43,-5)
+        (-54,1) .. controls (-50,0) and (-47,-1) .. (-43,-1);
+
+    \begin{scope}[shift={(35,6)}]
+      \fill[eaMist] (1,8) ellipse (24 and 2.6);
+      \draw[line width=1.1pt] (-10,0)--(-16,3)--(-18,8)--(-22,8)
+        (-4,1)--(-10,6)--(-11,10)--(-15,10)
+        (5,0)--(10,4)--(12,9)--(16,9)
+        (9,0)--(16,3)--(19,8)--(23,8);
+      \fill[eaInk] (-15,1) .. controls (-18,-8) and (-4,-15) .. (9,-5)
+        .. controls (15,-9) and (22,1) .. (15,2)
+        .. controls (6,3) and (-5,4) .. (-15,1);
+      \draw[eaInk,ea etch] (15,-3) .. controls (18,-9) and (26,-5) .. (27,-10)
+        (16,-3) .. controls (23,-6) and (27,1) .. (30,-4);
+      \draw[eaPaper,ea etch] (-11,-5) .. controls (-6,-10) and (2,-8) .. (5,-6)
+        (6,1) .. controls (8,0) and (7,-4) .. (10,-5);
+      \foreach \x in {-10,-7,-4,-1}
+        \draw[eaPaper,ea fine] (\x,1)--(\x+2,-4);
+    \end{scope}
+    % The thumb rests across the page, with a finger behind the cover.
+    \draw[eaInk,fill=eaPaper] (73,74)
+      .. controls (70,66) and (65,64) .. (62,57)
+      .. controls (59,51) and (53,49) .. (50,42)
+      .. controls (46,34) and (52,28) .. (60,31)
+      .. controls (66,33) and (69,37.5) .. (74,39.6)
+      .. controls (80,42) and (83,47) .. (89.5,48.2)
+      --(88.1,36.8)
+      .. controls (93,37.1) and (95,42) .. (96,46.5)
+      .. controls (100,51.5) and (102,56) .. (102.5,62)
+      .. controls (103,67) and (104,70) .. (105.5,74);
+    \draw[ea etch,fill=white] (52.1,39.8)
+      .. controls (50.7,37.5) and (54.4,32.4) .. (57.4,33.2)
+      .. controls (59.6,33.7) and (61.8,35.6) .. (63,37.4)
+      .. controls (63.6,39.7) and (59.6,44) .. (57.3,43.9)
+      .. controls (55.7,43.6) and (52.9,41.4) .. (52.1,39.8);
+    \draw[ea fine] (61.6,48.5) .. controls (64.7,47.6) and (67.7,44.5) .. (68.1,41.3)
+      (65,49.5) .. controls (66.7,48.6) and (68,47) .. (68.8,44.8);
+    \draw[ea etch] (89.5,48.2) .. controls (92.2,48.8) and (94.4,52.1) .. (95,55.8);
+    \draw[ea rule] (72,74)--(106,74);
+  \end{scope}
+\end{tikzpicture}%
