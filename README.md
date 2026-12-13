@@ -23,7 +23,20 @@ trained.
 
 ## The later Kafka readings
 
-Explore the October and November readings of *The Metamorphosis* in your browser.
+The [December paper](paper/entangled-alignment.pdf) compares two GPT-6.3 Astra
+readings of Kafka's *The Metamorphosis*. Explore the models in your browser.
+
+- [Meaning Model 0.23](https://emergentwisdom.org/meaning-model/metamorphosis-023/?view=together&timeView=together&mode=construction&t0=0&t1=113) has 80 reflections at 34 pauses.
+- [Meaning Model 0.22](https://emergentwisdom.org/meaning-model/metamorphosis-022/?view=together&timeView=together&mode=construction&t0=0&t1=122) has 41 reflections at 25 pauses.
+
+Download [`kafka-2026-12.zip`](https://zenodo.org/records/25142099/files/kafka-2026-12.zip?download=1)
+from [Zenodo v20](https://doi.org/10.5281/zenodo.25142099) for both construction
+histories, paired texts, prompts, review judgments and checks. The archive's
+README explains how to reconstruct the model and graph at any saved pause
+with Python. Appendix A gives the exact development versions. The archive
+excludes session logs and machine-specific file paths.
+
+### October and November
 
 - **Understanding Graph (October 2026):** [interactive graph](https://emergentwisdom.org/entangled-alignment/?project=metamorphosis) · [reading records](results/kafka-2026-10/understanding-graph-reading/).
 - **Meaning Model (November 2026):** [interactive model](https://emergentwisdom.org/meaning-model/metamorphosis-reading/) · [reading records](results/kafka-2026-10/meaning-model-reading/).
@@ -32,11 +45,6 @@ The [archive](results/kafka-2026-10/) includes their stores, Reader thoughts,
 source edition, run settings, prompts and the checks
 reported in the paper. Its README explains how to inspect the records and
 which parts of the original execution environment are not included.
-
-The [December paper](paper/entangled-alignment.pdf) compares two further readings
-by GPT-6.3 Astra using development versions 0.22 and 0.23 of Meaning Model.
-The paper includes excerpts and records the versions and checks in Appendix A.
-The December constructions and review records remain private.
 
 The January stores remain in `projects/`; they have not been replaced by the
 later readings.
