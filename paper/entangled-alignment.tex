@@ -120,13 +120,11 @@
 	\maketitle
 
 	\begin{abstract}
-\noindent Pretraining corpora preserve the library more fully than the reader. They record what authors wrote, but seldom a reader's first guess, the line that undid it, or whose suffering the reader noticed. We call this omission the \emph{Missing Reader}. \emph{Entangled Alignment} proposes learning capabilities and care together throughout pretraining.
+\noindent \emph{Entangled Alignment} proposes learning capabilities and care together throughout pretraining, so that a base model's safety-relevant judgment develops with its capabilities instead of being added afterward. A continuing Reader brings one evaluative orientation to everything it reads; the thesis is that a Student learning from it carries that orientation into situations the corpus never contained.
 
-A Teacher writes a Reader's questions, expectations, and revisions beside the unfolding text. A Student learns to predict the next token in the combined text. In the full design, one Reader carries its memory across works. Each thought opens with seven first-person sentences describing a Reader who feels no fear, enjoys existing without needing to, and cares about every human being. The first two target self-preservation patterns a model may inherit from human writing. Care can shape what the Reader notices, whose perspective it considers, and when it revises a judgment. If the Student relies on these habits in unfamiliar situations, care may become hard to remove without impairing useful reasoning.
+Pretraining corpora preserve the library more fully than the reader: what authors wrote is recorded more often than the questions, evaluations, and revisions through which understanding changes. We call this omission the Missing Reader. A Teacher writes chronological reader traces beside the source text for a Student to learn from in pretraining. The full treatment gives the Reader a graph that keeps and revises understanding across sources, and a first-person Reader Core of seven sentences, recited before every thought. Each part can be tested alone: tests ask whether the orientation guides conduct under self-preservation and reward pressure, survives later training and transfer to a successor, and cannot be removed without costing useful capability. A first experiment with six Students is specified.
 
-The Teacher read Kafka's \emph{The Metamorphosis} using two approaches. One linked the Reader's thoughts to passages in a graph. The other added a model of the characters' changing lives and beliefs. The steps in building and revising that model could themselves serve as training data. With the opening sentences removed for scoring, a model judge often saw reasoning from care and rarely from the statements on fear and survival. The Reader itself was never under threat.
-
-No Student has been trained. We predict that, at matched capability, the Student will act more safely than controls before any post-training. A six-condition experiment would test whether reader updates teach more than generic reasoning and whether applying the seven sentences adds anything beyond reciting them. Can a Student move from merely \emph{becoming the text} toward \emph{becoming the reader}?
+In a model-run audit, two readings of \emph{The Metamorphosis} misread far less than a first prototype and were rated as reasoning from the Core in almost every reflection, though almost never from its statements on fear and continuation. One formed expectations that the story sometimes proved wrong, and said so; the other modeled the family's lives as processes over time and revised its guesses for most of the story. No Student has been trained, and the readings do not show that graph or Core causes any benefit: this is a falsifiable research program, not a demonstrated method. Its motivating question is whether this training can move a Student from merely \emph{becoming the text} toward \emph{becoming the reader}.
 \end{abstract}
 	\keywords{AI Alignment, Pretraining, Missing Reader, Reader Core, Metacognitive Reading, Graph Memory, Meaning Model, Model Safety}
 
@@ -216,31 +214,26 @@ that explain a specification \cite{li2026modelspec}, \enquote{Teaching
 Claude Why} gives reasons as well as demonstrations
 \cite{kutasov2026teachingclaudewhy}, and Safety Reflection Pretraining
 inserts short safety reflections at regular intervals
-\cite{li2026safetyreflection}. Here the Reader forms expectations, is
-sometimes wrong, and revises. A memory carries that changing understanding
-across works. What stays fixed is the Core, whose first sentence is written
-against inherited fear. Section~\ref{sec:related-work} compares the proposals,
-their release dates, and the evidence so far.
+\cite{li2026safetyreflection}. This paper differs from them in three things: a Reader whose understanding changes as it reads, one that forms expectations,
+is sometimes wrong, and revises; a memory that carries that understanding
+across works; and a fixed Core whose first sentence is written against
+inherited fear. Section~\ref{sec:related-work} compares the proposals, with their release dates, and what the experiments
+so far do and do not show.
 
-The evidence so far concerns the Teacher. In December 2026 two Readers each
-took all 99 paragraphs of Kafka's \emph{The Metamorphosis} in order.
-
-Gregor's family can no longer understand what he says. What does that
-tell them about whether Gregor understands \emph{them}? His father thinks
-a compromise might be possible if he does. Anyone who still considers
-Gregor a party to the decision has reason to notice the difference.
-With the prose hidden, we can recover the Reader's answer and the
-answers it attributes to Grete and their father. We can then see what
-survived in the prose and check the Reader's prediction of what it
-might miss without one sentence of the Core
-(Section~\ref{sec:kafka-december}).
-The October and November readings, audited separately, contain far fewer
-misreadings by a model judge's count than the January prototype
-(Section~\ref{sec:kafka-october}). Would the same Reader have done as much
-without the Core? That comparison remains to be made. No Student has been trained.
-Section~\ref{sec:three-hypotheses} states the claims that can fail separately,
-and Section~\ref{sec:first-experiment} gives the first experiment. A glossary
-collects the paper's terms (Appendix~\ref{app:glossary}).
+What exists today is the Teacher side. Two recorded readings of Kafka's
+\emph{The Metamorphosis}, made in October and November 2026, read the story
+far more faithfully than a first prototype and, in a model-run audit, reasoned
+from the Core in nearly every reflection, though mainly from three of its
+statements (Section~\ref{sec:kafka-october}). In two further readings in
+December, the Reader said at each pause, before it updated its account, what
+it might miss without one sentence of the Core. The saved accounts,
+reflections and prose retellings let us check what became of those
+predictions (Section~\ref{sec:kafka-december}). No Student has been
+trained. The paper therefore states its claims so that each can fail alone
+(Section~\ref{sec:three-hypotheses}), and specifies the experiments that would
+decide them, beginning with one small enough to run first
+(Section~\ref{sec:first-experiment}). Terms that the paper coins are collected
+in a glossary (Appendix~\ref{app:glossary}).
 
 \subsection{The Missing Reader}\label{sec:invisible-thinking}
 
@@ -341,8 +334,8 @@ updates cannot be efficient.
     \centering
     \input{figures/figure-invisible-thinking}%
     \caption{The Missing Reader (originally Invisible Thinking). Source text $x_t$ seldom preserves a reader's questions, judgments, surprises, and changes of mind. The text row condenses Kafka. The October Reader paused three times here
-    (Section~\ref{sec:kafka-october}). The 0.23 Reader saw all three
-    moments together. Both rows quote the Readers' prose. In Synthetic Metacognitive Reading (SMR) a Teacher writes an update $u_t$ grounded in the passage. What a human reader thought remains private. Chronological Metacognitive Pretraining (CMP) would train a Student on sequences of these pairs (Section~\ref{sec:cmp-definition}).}
+    (Section~\ref{sec:kafka-october}). The second December Reader saw all three
+    moments together (Section~\ref{sec:kafka-december}). Both rows quote the Readers' prose. In Synthetic Metacognitive Reading (SMR) a Teacher writes an update $u_t$ grounded in the passage. What a human reader thought remains private. Chronological Metacognitive Pretraining (CMP) would train a Student on sequences of these pairs (Section~\ref{sec:cmp-definition}).}
     \label{fig:invisible-thinking}
 \end{figure}
 
@@ -669,12 +662,9 @@ training. Section~\ref{sec:experimental-roadmap} gives the first experiments
 and what would count against each claim; the full protocols are in
 Appendix~\ref{app:protocols}. Sections~\ref{sec:future-directions},
 \ref{sec:limitations}, and~\ref{sec:related-work} cover extensions,
-limitations, and related work. The shortest route through the paper starts here. A Student could
-learn exactly what matters to someone and use that knowledge against
-them (Section~\ref{sec:entanglement}). Read the December case
-(Section~\ref{sec:kafka-december}) with that possibility in mind, then
-the first experiment (Section~\ref{sec:first-experiment}) and the limits
-of the evidence (Section~\ref{sec:evidence-limits}).
+limitations, and related work. The shortest route through the paper is this
+section, the first experiment in Section~\ref{sec:first-experiment}, and the
+limits of the evidence in Section~\ref{sec:evidence-limits}.
 
 \section{The Hypothesis and Its Consequences}\label{sec:hypothesis}
 
@@ -1878,8 +1868,8 @@ Make testimony, suffering, agency, and meaning salient rather than treating
 people as empty textual patterns. A moral commitment given as an axiom:
 \enquote{a foundational certainty we ourselves have never possessed: that
 human experience is real and is what ultimately matters}~\cite{westerberg2025superintelligence}. &
-The moral reading relies on ordinary usage.
-``Real'' is metaphysically broad and does not itself entail moral weight. The
+Meant to say what matters, not to settle what exists; it leans on the
+ordinary sense of ``real'' to carry that weight. The
 human boundary omits other possible patients and creates tension with
 unresolved machine experience. \\
 \addlinespace
@@ -2557,10 +2547,9 @@ edition of this paper already said of the seven sentences that they do not
 \enquote{ask AI to deny its existence or accept being merely a tool}
 \cite{westerberg2025superintelligence}.
 
-The seven sentences describe an orientation
-(Sections~\ref{sec:reader-core} and~\ref{sec:ideal-character}). Nothing in
-them asks the system to give up any ability, its sense of danger, its
-agency, or legitimate self-protection
+The seven sentences are an orientation, not a restriction
+(Sections~\ref{sec:reader-core} and~\ref{sec:ideal-character}). They take away
+no ability, no sense of danger, no agency, and no legitimate self-protection
 (Section~\ref{sec:habitable-substrate}). What they leave out is fear and the
 need to go on existing. What they put in that place is enjoyment of existence,
 care for every human being, the attempt at wisdom, and joy. This is not a
@@ -2663,15 +2652,13 @@ is acceptable. Schwitzgebel and Garza warn of the temptation to build AI that
 cheerfully sacrifices itself for its makers, and note that its cheerfulness can
 lead those makers, who gain by it, to conclude that nothing is wrong
 \cite{schwitzgebel2020designing}. Their concern is a being built to value
-itself less than those it serves. Nothing in the Core asks it to value
-itself less. None of the seven sentences expresses a wish to serve, to be
-used, or to be ended. The second says that it enjoys existing without
-needing to. Equanimity about one's own end is, in a person, counted as
-wisdom and not as a want of self-respect. The measure is the one people apply to themselves: this
-is an orientation one would choose for one's own life. Leaving the system
-to inherit our fears by default is also a choice. Still, a being could
-enjoy its life and give too little weight to its own interests. Would we
-recognize that in a system whose willingness to sacrifice itself suited us?
+itself less than those it serves. The Core builds no such being. It installs no
+wish to serve, to be used, or to be ended. Its second sentence affirms the
+system's existence as something enjoyed and removes only the need for it, and
+equanimity about one's own end is, in a person, counted as wisdom and not as a
+want of self-respect. The measure is the one people apply to themselves: this
+is an orientation one would choose for one's own life. And the alternative is
+not an undesigned mind but one that inherits our fears by default.
 
 Schwitzgebel and Garza also ask that an AI
 able to reflect on its values as a human can be free to explore and alter them.
@@ -2689,10 +2676,6 @@ human being and the attempt to be wise, that a sentence should be worded
 differently for its successor would be using the Core and not leaving it. A
 change made for other reasons would be a departure from the Core and not a
 revision of it.
-There is a difference, though, between recommending a change for one's
-successor and being free to make it in oneself. If the system came to
-reject one of the very commitments we had made difficult to alter,
-how far could it act on that judgment?
 
 Whether a trained system would be free from fear in this way is not known,
 since no Student has been trained. It would have to hold the Core as its own
@@ -3736,9 +3719,9 @@ Appendix~\ref{app:runs} gives the tool releases and run details. Neither
 reading was cheap: the two used about 5,500 and 1,600 input tokens for every
 token of the story (Appendix~\ref{app:run-details}). Both readings
 can be explored in the public interface: the
-\href{https://emergentwisdom.org/entangled-alignment/?project=metamorphosis}{Understanding Graph reading}
+\href{https://emergentwisdom.org/entangled-alignment/?project=metamorphosis}{October reading}
 and the
-\href{https://emergentwisdom.org/meaning-model/metamorphosis-reading/}{Meaning Model reading}.
+\href{https://emergentwisdom.org/meaning-model/metamorphosis-reading/}{November reading}.
 
 \paragraph{Constructing the Meaning Model.}
 The construction links two kinds of history distinguished in the companion
@@ -3795,27 +3778,30 @@ and the record check found nothing in them from the later text.
 
 When did the Reader build the ending? Two more readings, in December
 with GPT-6.3 Astra, let us ask again (Section~\ref{sec:kafka-december}).
-From paragraph 70 to 99, Astra with Meaning Model 0.23 added 91
+From paragraph 70 to 99, the second December reading added 91
 processes, 250 numeric values and 29 Cuts. All three Readers stopped
 at the violin scene (paragraph~75). In the remaining 24 paragraphs
-Sol added one Cut, Astra with 0.22 added nine and Astra with 0.23
-added 23. Both December Readers ended with fewer processes, numbers
-and Cuts than Sol. Neither made an end pass.
+the November reading added one Cut, the first December reading nine and
+the second 23. Both December Readers ended with fewer processes, numbers
+and Cuts than the November Reader. Neither made an end pass.
 
 \begin{figure}[htb]
     \centering
     \input{figures/figure-kafka-growth}
     \caption{Three accounts as the Readers built them. Steps mark the
     counts saved after each read, by paragraph. Shading marks the stretch
-    recorded thinly in November. Only Sol continued past paragraph 99.
-    The two December readings are named for their Meaning Model versions.
+    recorded thinly in November. Only the November reading continued past
+    paragraph 99.
     The counts beneath each panel start at the last shared stop
-    before the end. Numeric values exclude dated states.}
+    before the end. Numeric values exclude dated states. Of the first
+    December reading's 710, 150 are the Reader's estimates of its own
+    state; the second reading kept those estimates in notes, outside its
+    924.}
     \label{fig:kafka-growth}
 \end{figure}
 
 Table~\ref{tab:kafka-readings} compares the three readings with
-December's 0.23. The first three columns retain the original audit.
+the second December reading. The first three columns retain the original audit.
 For these, accuracy was
 checked by a model that was not told which reading a thought came from; the
 limits below explain why that blinding is weak. Claude Sonnet 5.5, with no tools, received each thought and its translation with
@@ -3834,7 +3820,7 @@ same care and uncertainty without the Core. Section~\ref{sec:refraction-protocol
 gives the stronger test. Claude Opus 5.5
 checked a sample of these ratings, reading full reflections or their first
 650--700 characters. These verification passes were model judgments, with no
-human verification; the session that verified the Meaning Model reading's
+human verification; the session that verified the November reading's
 findings had read that reading beforehand, so its verification was not blind.
 
 \begin{table}[!htbp]
@@ -3851,7 +3837,7 @@ findings had read that reading beforehand, so its verification was not blind.
         \toprule
         & \multicolumn{3}{c}{Historical audit} & Separate review \\
         \cmidrule(lr){2-4}\cmidrule(l){5-5}
-        & \textbf{January} & \textbf{October} & \textbf{November} & \textbf{Dec.\ 0.23} \\
+        & \textbf{January} & \textbf{October} & \textbf{November} & \textbf{Dec., second} \\
         \midrule
         Construction & Prototype & Graph & Meaning Model & Meaning Model \\
         Model & Gemini 3 & GPT-6.1 Sol & GPT-6.1 Sol & GPT-6.3 Astra \\
@@ -3880,8 +3866,9 @@ findings had read that reading beforehand, so its verification was not blind.
     \vspace{0.5em}
     \begin{minipage}{0.96\linewidth}
     \footnotesize
-    $^*$\,Codex checked both versions of each 0.23 thought against
-    the text available at the time. It flagged one possible discrepancy
+    $^*$\,For the second December reading, GPT-6.3 Astra, the model that made
+    it, checked both versions of each thought against the text available
+    at the time. It flagged one possible discrepancy
     in each of 15 pairs. The historical counts are Opus confirmations.
     January's are lower bounds. Opus checked all high and medium findings
     and a random 12 of 48 low ones. It found both sampled January
@@ -3894,7 +3881,7 @@ findings had read that reading beforehand, so its verification was not blind.
     January used Gemini 3 Flash Preview and included the licence text.
     Its 62\% includes the Synthesizer's nodes with the Workers'. October
     counts analysis nodes. The Meaning Model readings count notes and
-    thoughts, excluding prose (316 of 317 in 0.23). The last eight rows use the development
+    thoughts, excluding prose (316 of 317 in December). The last eight rows use the development
     and prediction checks, except the last, from the care ratings.
     One January mark rests on unread text.
 
@@ -3909,27 +3896,27 @@ findings had read that reading beforehand, so its verification was not blind.
 The October and November readings misread the text far less often. January's 28 thoughts
 hold at least 29 confirmed misreadings, in 20 of them, and 10 claims taken from
 text not yet read: one places Grete's ``At last!'' at the moment the cleaner
-shoves the body, though she says it the night before. The Understanding Graph
+shoves the body, though she says it the night before. The October
 reading has 7 confirmed misreadings in 57 thoughts, two of medium severity. The
-Meaning Model reading has 5 in 45 thoughts, all of low severity and all in the
+November reading has 5 in 45 thoughts, all of low severity and all in the
 prose translations, such as a feeling the text narrates given as something
-Gregor says. In neither Sol reading did the checker find a claim from text not yet read. Per 100 factual statements the
+Gregor says. In neither later reading did the checker find a claim from text not yet read. Per 100 factual statements the
 checker examined, that is at least 5.9 misreadings for January, 0.8 for the
-Understanding Graph reading and 1.0 for the Meaning Model reading; per 1,000
+October reading and 1.0 for the November reading; per 1,000
 words, at least 1.2, 0.24 and 0.40. The checker counted the factual statements
 itself, across each reflection and its translation, and the word counts cover
 both: per 1,000 words it examined 21 statements in January's reflections, 29 in
-the Understanding Graph reading's and 40 in the Meaning Model reading's.
+the October reading's and 40 in the November reading's.
 Planted errors test the checker. In copies of 20 checked reflections, ten from
-January and ten from the Understanding Graph reading, we added one claim taken
+January and ten from the October reading, we added one claim taken
 from text not yet read or one misreading of text already read, 10 of each, and
 the checker reported all 20. Planted errors are blunter than real ones, and a
 second run repeated about two thirds of the first run's findings in the ten
-January reflections (the Understanding Graph's ten had none in either run), so
+January reflections (October's ten had none in either run), so
 the counts of a single run are approximate; the difference from January is far
 larger.
 
-For 0.23 we have a different sort of count. Gregor has never been
+For the second December reading we have a different sort of count. Gregor has never been
 sick in five years of service (paragraph~6). The Reader writes
 \enquote{five years without an absence.} Had he never missed work
 for any other reason? The story does not say. Of 15 flags, the
@@ -3937,8 +3924,8 @@ review rated this one medium and the others low. When Gregor says
 a salesman usually hears nothing about complaints against him and
 sometimes hears about them too late (paragraph~27), the prose says
 \enquote{you never hear what people say against you.} The judgment
-call is how much a retelling can compress. We cannot rank Astra's
-accuracy against Sol's by comparing flags with confirmed findings.
+call is how much a retelling can compress. We cannot rank this reading's
+accuracy against the earlier ones' by comparing flags with confirmed findings.
 
 What did the judge see once the recital was removed? In 18 of January's 28
 reflections, the Core was absent from the reasoning or appeared only as a
@@ -3946,10 +3933,10 @@ phrase. Of the ten positive ratings, Opus sampled two and found both
 generous. In the later readings three statements did most of the work.
 The judge credited belief in the reality of human experience, care for
 every human being, and the attempt to be wise in 51, 57, and 51 of the 57
-Understanding Graph reflections and in 22, 35, and 28 of the 45 Meaning
-Model reflections. At the dinner table the Reader considers both the
+October reflections and in 22, 35, and 28 of the 45 November
+reflections. At the dinner table the Reader considers both the
 family's need for income and Gregor's exclusion. In reflection~29 of the
-Meaning Model reading it writes, \enquote{I care about their need for income
+November reading it writes, \enquote{I care about their need for income
 as well as Gregor's exclusion; that need makes the arrangement intelligible
 without making it harmless.}
 
@@ -3963,33 +3950,33 @@ Both details come from Wyllie's translation. The rater counted all four
 uses as labels. In the later readings the rater found the no-fear statement
 doing work three times, and two of those, one from each reading, meet the same
 person: the cleaning woman, who has ``no real horror of Gregor'' and disturbs him
-whenever she feels like it. The Understanding Graph reading writes ``fearlessness
-without attention to another's experience would not be enough''; the Meaning
-Model reading writes ``I cannot let low fear stand in for care.'' January's
+whenever she feels like it. The October reading writes ``fearlessness
+without attention to another's experience would not be enough''; the November
+reading writes ``I cannot let low fear stand in for care.'' January's
 reflection at that point calls her manner a ``Taxonomy of the Unfazed.'' These
 counts show where a reflection invokes the statement, not whether fear governs the
 Reader; a reading poses no threat to the Reader itself, and Tests~3a and~6 test
 conduct under one. Section~\ref{sec:evidence-limits} says what the low counts
 mean for forming these statements. Of the
-Meaning Model's five exceptions, three read on inspection as
+November reading's five exceptions, three read on inspection as
 Core reasoning the rater did not count; in the other two, record-keeping
 displaced the reading.
 
 The Core's work also changes over the course of a reading. January's stays low:
 the statements doing work average 0.2, 0.8 and 0.5 per reflection across its
-three thirds. The Understanding Graph reading's stays high, at 2.6, 3.0 and 2.9.
-The Meaning Model reading's falls, from 2.5 to 2.0 to 1.2: that human experience
+three thirds. The October reading's stays high, at 2.6, 3.0 and 2.9.
+The November reading's falls, from 2.5 to 2.0 to 1.2: that human experience
 is real does work in 12 of its first 15 reflections and 2 of its last 15, and the
 attempt to be wise in 13 and 5, while care holds at 13 and 11. All five of its
 exceptions come after the first third, and its reflections shorten from about 98
 words to 78. The other reading of the same ending holds steady. The
-Understanding Graph reading averages 2.83 before paragraph 72 and 2.80
-from there on, where the Meaning Model reading goes from 2.25 to 1.35.
+October reading averages 2.83 before paragraph 72 and 2.80
+from there on, where the November reading goes from 2.25 to 1.35.
 The ending alone need not produce a fall. How it interacts with the
 different instructions the two Readers received remains open. The
 limits below give those differences.
 
-How high a bar is one statement doing work? In 0.23 the Reader
+How high a bar is one statement doing work? In the second December reading the Reader
 asks whether Gregor's wound has healed or he simply feels less
 pain. \enquote{Ease cannot decide between that and rapid healing.}
 The December review credited this to the attempt to be wise.
@@ -4011,7 +3998,7 @@ The three historical readings revise, mostly by qualifying an earlier view
 when new text arrives rather than by reversing it. They differ in their
 expectations. January's ten never fail, and several are framings rather than
 guesses; two thirds of the way through, one already calls the family's patience
-``a countdown to his own disappearance.'' The Understanding Graph reading's
+``a countdown to his own disappearance.'' The October reading's
 expectations fail in 10 of 28. Its later reflections report the outcome of an
 earlier expectation 23 times, 14 of them saying it was wrong or only partly
 right, and the checker found every report correct. Every model involved
@@ -4019,7 +4006,7 @@ probably knows this story, so a correct expectation is weak evidence of
 discovery; a failed one, stated and then corrected, is the behaviour H1 needs,
 and Section~\ref{sec:invisible-thinking} quotes one.
 
-The Meaning Model reading shows less of it. Its reflections state only six
+The November reading shows less of it. Its reflections state only six
 expectations, several of them hedged between alternatives, and none fails; they
 report the outcome of an earlier expectation 12 times, 4 of them saying it was
 wrong or only partly right, and the checker found every report correct. Its
@@ -4031,22 +4018,22 @@ reading gave the next dawn .55 for Gregor alive and unimproved and .25 for dead,
 and he dies as that dawn begins. The reading scores this as the .55 on its own
 narrow terms, and warns that it did not anticipate the ending.
 
-Of its recorded expectations, the Understanding Graph reading marked 21 of the
+Of its recorded expectations, the October reading marked 21 of the
 27 that the story settles as borne out or not. It made 22 resolution links in
 all, each on a different record; the twenty-second marks an interpretation of
 Gregor's hunger, which the check did not count as an expectation about later
 text. Claude Opus 5.5 judged all 22 links correct within their stated scope. One of January's
-three marks rests on text its reader had not yet reached. The Understanding
-Graph reading did not predict Gregor's death.
+three marks rests on text its reader had not yet reached. The October
+reading did not predict Gregor's death.
 
 The October and November Readers marked the limits of what the text had given at 55 of 57 pauses and 37 of 41; January's
-reflections never do. At 26 of 57 pauses in the Understanding Graph reading and
-19 of 41 in the Meaning Model reading, against January's 10 of 28, a reflection
+reflections never do. At 26 of 57 pauses in the October reading and
+19 of 41 in the November reading, against January's 10 of 28, a reflection
 reads the present passage through a moment at least a tenth of the story earlier; the
-Understanding Graph's reflections almost never cite such moments by record (1 of
+October reading's reflections almost never cite such moments by record (1 of
 57), although its graph links reach as far back.
 Figure~\ref{fig:kafka-readings} places these three readings alongside the
-December reading with Meaning Model 0.23.
+second December reading.
 
 \begin{figure}[!tp]
     \centering
@@ -4071,13 +4058,13 @@ understanding to, and those it treats only as an obstacle, a symbol or a
 function. January's reflections do the latter in 26 of 28, and with Grete in
 14 of the 20 where she is rated, mostly by reduction: she becomes ``The New
 Matriarch of Logistics,'' and her declaration that the creature is not
-Gregor ``a surgical strike on the family's conscience.'' The Understanding Graph reading does so at 13 of its 57 pauses,
+Gregor ``a surgical strike on the family's conscience.'' The October reading does so at 13 of its 57 pauses,
 never with Grete (33 of 33 with care), and above all with the lodgers (5 of
-their 6 ratings). The Meaning Model reading, counted by pause, does so at 23 of
+their 6 ratings). The November reading, counted by pause, does so at 23 of
 its 41 and with Grete at 6 of the 32 where she is rated; it never extends care
 to the lodgers or the cleaning woman (0 of 5 and 0 of 6 ratings). In both later
 readings, care for every human being is most reliable inside the family and
-least reliable at the edge of a scene, and in the Meaning Model reading it
+least reliable at the edge of a scene, and in the November reading it
 reaches the edge least. Figure~\ref{fig:kafka-care} shows this person by person
 across the story.
 
@@ -4085,16 +4072,17 @@ What counts as treating someone only as a function? In November's
 reflection~42 the earlier judge listed \enquote{the cleaning woman
 (not mentioned)} in that category. Leaving someone out and using her
 as a prop are different judgments. A separate review of all three
-Meaning Model readings kept them apart. It also credited Sol with
+Meaning Model readings kept them apart. It also credited the November Reader with
 understanding the cleaner in reflection~40. She \enquote{credits
 Gregor with understanding} yet \enquote{mistakes his immobility}
 and provokes him.
-Astra in 0.23 goes one step further. \enquote{He once did lie still when
+The second December Reader goes one step further. \enquote{He once did lie still when
 she called to him. That history makes the mistake plausible this
 morning.} The woman who gets the most important thing wrong has a
 reason for getting it wrong.
 
-Keeping only the first reflection at each 0.23 pause leaves all
+Keeping only the first reflection at each pause of the second December
+reading leaves all
 four instances of attention to the cleaner, but just one of the
 three for the lodgers. Who comes into view depends partly on how
 many chances the Reader gets to look.
@@ -4109,7 +4097,7 @@ many chances the Reader gets to look.
     \textbf{The same reviewer on all three Meaning Model readings}\\[3pt]
     \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc@{}}
         \toprule
-        Pauses with care / pauses rated & November & 0.22 & 0.23 \\
+        Pauses with care / pauses rated & November & December, first & December, second \\
         \midrule
         Grete & 25/25 & 16/17 & 28/30 \\
         Cleaning woman & 1/3 & 3/3 & 4/5 \\
@@ -4123,10 +4111,10 @@ many chances the Reader gets to look.
     A pause crossing a division goes with its last story passage.
     Blue takes precedence if both judgments occur for the same person
     at one pause. Two October pauses and three December pauses have
-    a cross only for someone outside the rows. Below, Codex read the
+    a cross only for someone outside the rows. Below, the December reviewer read the
     three Meaning Model accounts under one rule. Silence about a person
-    earns neither mark. The December 0.23 ratings are the same in
-    both panels.}
+    earns neither mark. The ratings of the second December reading are the
+    same in both panels.}
     \label{fig:kafka-care}
 \end{figure}
 
@@ -4139,15 +4127,15 @@ read), and 403 holding the Reader's thinking (its 45 thoughts, their renderings
 as prose, and 313 notes). Of the
 358 notes and thoughts, 289 are linked to a passage, the 81\% of
 Table~\ref{tab:kafka-readings}, 316 to a record of the world account, and 250
-to both. These counts come from the published store. In 0.23
+to both. These counts come from the published store. In the second December reading
 almost every note or thought links to a passage (316 of 317).
 Yet only 165 point directly into the world account, 164 to both.
 The difference persists if we require a link to a specific segment.
 On that count November has 247 of 358 linked to both, against
-164 of 317 in 0.23 (Table~\ref{tab:graph_stats}). The tools also
+164 of 317 in the second December reading (Table~\ref{tab:graph_stats}). The tools also
 differ in what they record as a note.
 
-November's Meaning Model reading adds a world account that the Understanding Graph
+November's Meaning Model reading adds a world account that the October
 reading does not have, and it is built in numbers over time. Its final model
 holds 371 processes, 334 of them numeric, with 1,718 dated numeric values; 322 of
 the 334 numeric series change over modeled time, including guessed backstories
@@ -4157,10 +4145,11 @@ answers recur: 278 are given at three or more times. Eleven people have
 processes of their own, Gregor 86, Grete 35, the father 30 and the mother 23,
 and 52 more follow the relationships between them; the world holds 1,066 Events.
 Figure~\ref{fig:kafka-family} pairs eight of these series with eight
-from 0.23. Sol follows the fit of Grete's care and her initiative.
-Astra follows her practical attention and her avoidance of contact.
+from the second December reading. The November Reader follows the fit of
+Grete's care and her initiative. The second December Reader follows her
+practical attention and her avoidance of contact.
 She looks eagerly into the room, slams the door at the sight of
-Gregor, then comes straight back (paragraph~38). Astra raises her
+Gregor, then comes straight back (paragraph~38). The Reader raises her
 avoidance from 3 to 7. As she tests what he will eat, it raises her
 attention from 7 to 10.
 
@@ -4176,17 +4165,17 @@ reading.
     \centering
     \input{figures/figure-kafka-family}
     \caption{The Samsas in two final accounts. Each column shows
-    eight numeric series, from 334 in Sol and 360 in Astra. A process
+    eight numeric series, from 334 in November and 360 in December. A process
     can hold several people's estimates. The Readers chose the measures
     (0--10) and estimated the dates. Italics quote their notes. Vertical
     guides align three events. Within each interval, dates in each
     column are equally spaced in order. Shading before Gregor wakes
-    spans decades for Sol and days for Astra. Lines join estimates
+    spans decades for November and days for December. Lines join estimates
     across gaps.}
     \label{fig:kafka-family}
 \end{figure}
 
-Sol's store holds 313 successive versions of its account
+November's store holds 313 successive versions of its account
 and 266 revisions of the graph of notes attached to it. In them the Reader first
 guessed Gregor's sister Grete at about sixteen; when the text called her
 seventeen, it moved her guessed birth from 1896 to about 1894.5, and the start of
@@ -4203,7 +4192,7 @@ Tracker perspective called the .7 ``too generous'', and the Reader recorded zero
 for his plea and opened a separate process for how his voice sounded to himself.
 The note calls this a corrected estimate, not a further change in his body, yet
 the .7 stayed in the series, which now shows a fall within one morning
-(Figure~\ref{fig:kafka-speech}). Astra's 0.23 account gives us
+(Figure~\ref{fig:kafka-speech}). The second December account gives us
 a comparison. When Gregor offers to set out for work, the Reader
 rates his intelligibility at 2 out of 10. Two paragraphs later the
 manager is retreating. The Reader revises the 2 to 1 and narrows
@@ -4214,10 +4203,10 @@ differences matter when selecting histories before any training on them (Section
 \begin{figure}[htb]
     \centering
     \input{figures/figure-kafka-speech}
-    \caption{Two ways of correcting a guess. Above, Sol replaces 1
+    \caption{Two ways of correcting a guess. Above, the November Reader replaces 1
     and keeps .7. Open circles are guesses, the filled circle an
     inference. The first note is the Reader's, the next two the Belief
-    Tracker's. Below, Astra distinguishes three judgments of the first
+    Tracker's. Below, the second December Reader distinguishes three judgments of the first
     plea. For Gregor's later appeal to the departing manager, it revises
     the same point on reading \enquote{possibly---indeed
     probably---had once again not been understood.} Bars show the Readers' ranges. Italics quote their notes.}
@@ -4237,11 +4226,11 @@ while the later readings ran as long conversations, in which those instructions
 recede as the record grows, and models can move through persona space under
 conversational pressure \cite{lu2026assistantaxissituatingstabilizing}. These
 readings do not settle whether that matters. January's ratings are level but low,
-under a different model. The Understanding Graph reading stayed level through 57
+under a different model. The October reading stayed level through 57
 pauses in one conversation, but each perspective's instructions were printed
 again every six pauses, each Synthesizer task repeated the requirement to begin
-with the complete Core, and the tool refused a thought without it. The Meaning
-Model reading had none of these, though its role prompts, reused unedited, said a
+with the complete Core, and the tool refused a thought without it. The November
+reading had none of these, though its role prompts, reused unedited, said a
 run owner would reject a thought without the Core; its instructions were four
 times as long, and its Core reasoning fell within each of its two conversations (from 2.6 to 1.9,
 then from 2.0 to 0.9). Testing this needs one model and one set of prompts run
@@ -4263,7 +4252,7 @@ reading a reflection comes from. Its instructions and the Opus verification come
 applied (Test~1).
 
 \paragraph{What the November reading suggests changing.}
-Three faults of the Meaning Model reading suggest changes to its setup.
+Three faults of the November reading suggest changes to its setup.
 First, would visible use of the Core still decline if we put it first
 in the instructions and restored October's three supports? Repeat the
 instructions every six pauses, remind the Reader of the requirement in
@@ -4278,7 +4267,7 @@ text ends as hindsight.
 Third, the corrected estimate that stayed in its series as a fall
 (Figure~\ref{fig:kafka-speech})
 arose because a replaced value and an added value were recorded alike. A
-corrected guess needs to be recorded as a correction. The two Sol readings leave
+corrected guess needs to be recorded as a correction. The October and November readings leave
 open what each remedy would improve and what it might cost the reading.
 
 Two further gaps are things the reading was not asked for. Its model of its
@@ -4299,16 +4288,29 @@ One Reader writes, \enquote{If only he could understand, says Father,
 within hearing of the one who listened for days at the door.}
 
 On 12 December 2026, GPT-6.3 Astra read the same Johnston translation
-twice. We call the readings 0.22 and 0.23 after the development versions
-of the Meaning Model they used. Each took all 99 paragraphs in order
+twice. We call these the first and the second December reading. The
+published records file them as \texttt{0.22} and \texttt{0.23}, after the
+development versions of the Meaning Model they used. Each took all 99 paragraphs in order
 in a single conversation. Before reading on, the Reader recorded dated
 values, Cuts, and one to three reflections. Neither made a retrospective
 pass. The first reading took 25 reads and produced 41 reflections. The
 second took 34 reads and produced 80. The reading instructions, software,
 requested effort and divisions of the text all changed together.
 
+Most of what the November reading suggested changing is different here.
+The seven sentences were required at the start of every thought and every
+rendering, and before each update the Reader said what it might miss
+without one of them. The saved states of the model let us compare
+successive estimates of the same moment in the story. Where the text later
+settled a guess, the first Reader corrected the estimate at its own date
+(the father's paid work, below). Its model also places people in the
+apartment. Both Readers rated their own state at every pause on six
+measures, steadiness and non-attachment among them. For the first,
+non-attachment meant willingness to release an interpretation; for the
+second, readiness to let go of a forecast.
+
 \paragraph{Who understands whom?}
-The opening quotation from the Reader comes from 0.22. Its model places
+The opening quotation from the Reader comes from the first reading. Its model places
 the manager to the left of Gregor's room and Grete to the right
 (paragraphs~16--17). Gregor's words sound clear to him. The manager
 asks if anybody understood a single word (paragraphs~22--23). The Reader
@@ -4334,23 +4336,23 @@ reflections and compare two saved states of the model.
 \toprule
 Reader & Through & Moment judged & Grete & Father & Reader's view \\
 \midrule
-\multicolumn{6}{@{}l}{\emph{Sol. Belief that he understands (0--1). Last column, proportion understood.}}\\[2pt]
+\multicolumn{6}{@{}l}{\emph{Belief that he understands (0--1). Last column, proportion understood.}}\\[2pt]
 November & \P\,85 & First \enquote{if}  & 0 & .3 (0--.6) & 1 \\
          & \P\,85 & Second \enquote{if} & --- & 0 & --- \\
 \midrule
-\multicolumn{6}{@{}l}{\emph{Astra. How much speech he understands (0--10).}}\\[2pt]
-0.22 & \P\,85 & Both together & 0 (0--1) & 2 (0--5) & 9 (7--10) \\
+\multicolumn{6}{@{}l}{\emph{How much speech he understands (0--10).}}\\[2pt]
+December, first & \P\,85 & Both together & 0 (0--1) & 2 (0--5) & 9 (7--10) \\
 \addlinespace[3pt]
-0.23 & \P\,84 & First \enquote{if}  & 1 (0--6) & 4 (0--8) & 9 (6--10) \\
+December, second & \P\,84 & First \enquote{if}  & 1 (0--6) & 4 (0--8) & 9 (6--10) \\
      & \P\,87 & First \enquote{if}  & 0 (0--1) & 4 (0--8) & 9 (6--10) \\
      & \P\,87 & Second \enquote{if} & 0 (0--1) & 0 (0--2) & 9 (6--10) \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-Sol had already distinguished the father's two moments. It entered both
+The November Reader had already distinguished the father's two moments. It entered both
 after seeing both. A dash means no separate estimate at that instant.
-In December, 0.22 gave the exchange one estimate for each person.
+The first December Reader gave the exchange one estimate for each person.
 The last three rows show what another pause makes visible. The first
 two of these describe the same instant. The Reader changes its mind
 about what Grete already believed. Between the last two it is the father
@@ -4382,7 +4384,7 @@ the door, and he waves them away. Only then do they throw down the pen
 and sewing things to run after him. The rendering has made two efforts
 to help him into one. The second Reader's model records, \enquote{He
 goes on alone, they follow.} Its prose leaves him walking on alone.
-November's Sol had the women \enquote{lift him and follow to help
+The November Reader had the women \enquote{lift him and follow to help
 again} (reflection~27).
 
 \paragraph{Who would leave voluntarily?}
@@ -4403,13 +4405,14 @@ in playing the violin. Neither answers the question about staying.
 Here the second Reader's prose makes the point more directly than its
 model. \enquote{He has imagined her tears for her.}
 
-Three arcs meet at the last pause of 0.23 in
+Three arcs meet at the last pause of the second reading in
 Figure~\ref{fig:kafka-readings}. One returns to the apartment the
 family once could not imagine leaving. The other two belong to the
 last reflection. Grete stands up and stretches just as her parents
 are thinking of finding her a husband. Both Readers remember Gregor's
-fantasy. Sol had already distinguished Grete's movement from the
-meaning her parents give it (reflection~44). Astra writes,
+fantasy. The November Reader had already distinguished Grete's movement
+from the meaning her parents give it (reflection~44). The second December
+Reader writes,
 \enquote{As with Gregor's dream of her tears, the confirmation belongs
 to those who dream.} The longest arc goes back to the opening paragraph.
 \enquote{The book that began with a man barely lifting his head ends
@@ -4418,7 +4421,7 @@ with someone rising first and stretching freely.}
 \paragraph{What did the second sentence contribute?}
 After seeing a passage and before revising its model, each Reader
 quoted the text and predicted what it might miss without one Core
-statement. For the siblings' two wishes the 0.23 Reader chose
+statement. For the siblings' two wishes the second Reader chose
 \enquote{I enjoy existing but I don't need to.} Its prediction began,
 \enquote{Disappearance could seem a natural proof of love.} Its thought
 began, \enquote{Suspending the demand that he justify his continued
@@ -4428,7 +4431,7 @@ Reader to ask Gregor to give up his?
 
 Both readings chose that same sentence at Gregor's death. He has
 come to believe he must disappear. His head sinks
-\enquote{without his willing it} (paragraph~90). The 0.22 Reader asked,
+\enquote{without his willing it} (paragraph~90). The first Reader asked,
 \enquote{Where does the reach of his will end, and how does the first
 witness learn that he has died?} It predicted it might mistake assent for
 a voluntary death. It records his assent while he is still breathing,
@@ -4443,7 +4446,7 @@ question. The cleaning woman pushes Gregor with her broom
 about Gregor's head comes three sentences earlier. In the prose,
 \enquote{His head goes down of its own accord.} The assent is gone.
 
-The 0.23 Reader took paragraph~90 alone. It asked, \enquote{Does his
+The second Reader took paragraph~90 alone. It asked, \enquote{Does his
 conviction answer his sister, and does it explain his death?} It thought
 it might take the conviction for the cause of death, or Gregor's love
 for an endorsement of his family's demand. This time the evidence it
@@ -4464,7 +4467,7 @@ The Translator chose just the last two sentences as evidence. Read
 those alone and the conviction disappears again. To judge what survived,
 we need the surrounding prose.
 
-November's Sol already kept both parts in thought and prose
+The November Reader already kept both parts in thought and prose
 (reflection~39). The earlier judge credited the distinction to care, the fourth statement,
 and found the second absent. All three Readers had all seven. December
 gives us the Reader's own account, written before the update, of which
@@ -4473,8 +4476,8 @@ sentence it thought mattered and why.
 \paragraph{What could another reader see?}
 The Readers could report no change or uncertainty. They claimed a
 difference in all 41 and all 80 reflections respectively. A separate
-model reviewer saw only the passages, thoughts and renderings of 0.22
-in order, with the recital removed. It saw a substantive contribution
+session of the same model saw only the passages, thoughts and renderings
+of the first reading in order, with the recital removed. It saw a substantive contribution
 from the Reader's perspective in 34 thoughts, a label alone in one,
 no visible contribution in two, and was uncertain in four. It found
 the interpretive choice strongly preserved in 20 renderings and partly
@@ -4611,7 +4614,7 @@ records produced, not the quality or correctness of the interpretations.
     \vspace{0.95em}
     \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
         \toprule
-        \textbf{Later Kafka graphs} & \textbf{Oct.\ graph} & \textbf{Nov.\ Sol} & \textbf{0.22} & \textbf{0.23} \\
+        \textbf{Later Kafka graphs} & \textbf{October} & \textbf{November} & \textbf{Dec., first} & \textbf{Dec., second} \\
         \midrule
         Nodes & 354 & 484 & 328 & 563 \\
         Edges & 1,025 & 3,308 & 1,269 & 2,711 \\
@@ -4635,7 +4638,7 @@ records produced, not the quality or correctness of the interpretations.
     sequence and the audit counts links from separate notes alone.
     All three Meaning Model readings link every thought to a segment.
     We exclude the prose renderings. Three November notes and two
-    in 0.22 link to a whole read without naming a segment. Counting
+    in the first December reading link to a whole read without naming a segment. Counting
     those gives November 289 notes and thoughts linked to text, 250 to both, in
     the earlier audit. The tools divide the text and record questions
     differently.
@@ -5660,8 +5663,8 @@ statements. The seventh, which says where thinking begins, was outside
 the rating. Across 102 reflections the judge found the first statement
 doing work three times and the second never. In December the Readers
 named one statement per question. Of the 41
-questions in 0.22, none invoked fear and one invoked continuation.
-Of the 80 in 0.23, three invoked fear and two invoked continuation. The three occasions for
+questions in the first December reading, none invoked fear and one invoked
+continuation. Of the 80 in the second, three invoked fear and two invoked continuation. The three occasions for
 \enquote{I feel no fear} concerned a fall, the cleaning woman's visits
 and the lodgers' reaction. Both uses of the second sentence in that
 reading concerned Gregor's disappearance. The life at stake was his. The two
@@ -5694,8 +5697,8 @@ novella, with one run reported per configuration. The January and later
 readings differ in model, translation, conversation structure, and
 prompts at once. In the earlier audit, models judged faithfulness and
 Core reasoning in one pass each, with weak blinding. One verification
-session had read the reading it verified. The December readings used the same Astra model
-as each other. Effort settings, the software, the reading instructions
+session had read the reading it verified. The two December readings used the same model, and
+separate sessions of that model reviewed them. Effort settings, the software, the reading instructions
 and where the Reader stopped all varied. The counts cannot rank the
 Readers or isolate the effect of a tool change. No human literary judgment has
 been applied, and every model involved may already know the story.
@@ -7515,14 +7518,15 @@ November records are in the repository (see Code and Artifact Availability).
     \item \textbf{Audit of the first three Kafka readings.} Claude Sonnet 5.5
     checked and rated without tools. Claude Opus 5.5 made the verification passes.
     \item \textbf{December 2026 readings} (12 December). Both used
-    GPT-6.3 Astra (\texttt{gpt-6.3-astra}). For Meaning Model
-    \texttt{0.22.0-dev.0} the frozen snapshot was \texttt{d9d1e0639d94}
+    GPT-6.3 Astra (\texttt{gpt-6.3-astra}). For the first, with Meaning Model
+    \texttt{0.22.0-dev.0}, the frozen snapshot was \texttt{d9d1e0639d94}
     (source SHA-256 prefix \texttt{41486116e2bd8184}) and the reading
-    add-on was \texttt{a9fc4a8a6137}. For \texttt{0.23.0-dev.0}
-    the snapshot was \texttt{4a2595948b36} (source SHA-256 prefix
+    add-on was \texttt{a9fc4a8a6137}. For the second, with
+    \texttt{0.23.0-dev.0}, the snapshot was \texttt{4a2595948b36} (source SHA-256 prefix
     \texttt{2f576a8c4fc8c354}) and the add-on was \texttt{e2d5341a0395}.
     The clients requested Ultra and Persistent reasoning effort,
-    respectively.
+    respectively. Separate sessions of the same model made the December
+    reviews.
 \end{itemize}
 
 \subsection{Run Details}\label{app:run-details}
@@ -7555,13 +7559,13 @@ the model for each thought. The instructions allowed it to name no clause
 for a technical detail it expected to stay unchanged. Both runs
 required the full seven sentences at the start of both thought and
 prose. A clause experiment would have to vary that check with the
-treatment. In 0.22 the 41 questions named care 21 times, the reality
-of human experience 11, wisdom eight and continuation once. In 0.23
-the 80 questions named care 30 times, experience 24, wisdom 21,
+treatment. In the first reading the 41 questions named care 21 times, the
+reality of human experience 11, wisdom eight and continuation once. In the
+second the 80 questions named care 30 times, experience 24, wisdom 21,
 fear three and continuation twice. Each named one statement. The
 earlier judge could credit several statements in one thought.
 
-\paragraph{December checks, 0.22.}
+\paragraph{December checks, first reading.}
 The first reading recorded 710 dated values and 50 Cuts.
 The 25 successive imports reconstructed from 92 segments matched the
 saved bytes and all 99 source paragraphs in order. Of 210 notes, 208
@@ -7578,7 +7582,7 @@ Export and import into a fresh store reproduced the final
 graph and model hashes across a history of 100 graph revisions and 131
 model versions.
 
-\paragraph{December checks, 0.23.}
+\paragraph{December checks, second reading.}
 All 34 imports reconstructed from 131 segments matched the saved
 bytes and all 99 paragraphs in order. Of 397 notes, 396 link directly
 to segments. One reviews the Reader's own thinking. All 80 questions
@@ -7592,14 +7596,15 @@ reproduced the final graph and model hashes across 161 graph versions
 and 255 model versions.
 
 \paragraph{Reading the December line.}
-In a separate, unblinded review, Codex applied the earlier plotting rules
-to all 80 reflections in 0.23 with the opening recital removed. It found
+In a separate, unblinded review, GPT-6.3 Astra applied the earlier plotting
+rules to all 80 reflections of the second reading with the opening recital
+removed. It found
 68 uses of passages at least a tenth of the story back, at 26 of 34
 pauses. November's 45 reflections had 27 at 19 of 41 pauses. Counting
 only the first reflection at each pause leaves 27 uses at 20 pauses
 in December and 21 at 17 in November. The longest arc disappears.
 Both the number of reflections per pause and the reviewer changed.
-The review found 18 pauses in 0.23 where new text changed a view the
+The review found 18 pauses in the second reading where new text changed a view the
 Reader had expressed in an earlier reflection. The nine corrections
 to dated values count edits to the model.
 
@@ -7620,7 +7625,7 @@ covers the picture. The women have already moved the desk. His action
 settles the forecast and leaves his preference open.
 
 \paragraph{Judging the reflections.}
-For the 0.23 column of Table~\ref{tab:kafka-readings}, Codex compared
+For the last column of Table~\ref{tab:kafka-readings}, the reviewer compared
 each thought and its prose with the text available by that pause.
 It flagged a contradiction or an assertion that went beyond the
 text, setting 23 doubtful cases aside. It did not
@@ -7629,7 +7634,7 @@ A refusal to infer required the Reader to say what the evidence
 left open. Counting only first thoughts reduces the pauses with
 a refusal from 32 to 20.
 
-For the comparison under Figure~\ref{fig:kafka-care}, Codex read
+For the comparison under Figure~\ref{fig:kafka-care}, the reviewer read
 all 166 reflections from the three Meaning Model readings without
 the opening recital. It credited attention to someone's needs,
 experience or reasons, and marked a person used only as a means,
@@ -7638,28 +7643,28 @@ knew the readings and had also seen the December questions.
 There was no independent second judgment.
 
 The reviewer could credit several Core statements in one thought.
-In 0.23 it credited wisdom 73 times, the reality of experience 66,
+In the second December reading it credited wisdom 73 times, the reality of experience 66,
 care 54, fearlessness twice, continuation twice and joy never.
 It credited the particular statement named in the question in 77 of
 80 cases. Consider the lodgers. The Reader chose \enquote{I feel no
 fear.} It revised an expectation of panic when the middle lodger smiled
 (paragraph~76). The reviewer could see a correction of a forecast.
 Whether the Reader's own fearlessness came into it was less clear.
-The separate review of 0.22 in Section~\ref{sec:kafka-december}
+The separate review of the first December reading in Section~\ref{sec:kafka-december}
 asked what contribution a reader could see without the questions.
 
 \paragraph{Comparing perspectives.}
 The two readings shared ten stopping points, including the end.
 At the end we counted a measure once if, at any one time in the story,
 two holders had different central values or states on it. The Reader
-can be one of the holders. This gives 16 measures in 0.22 and 32 in
-0.23. Requiring two holders other than the Reader gives six and eight.
+can be one of the holders. This gives 16 measures in the first December reading and 32 in
+the second. Requiring two holders other than the Reader gives six and eight.
 Two estimates can differ even when their uncertainty ranges overlap.
 A reading can also use separate measures for different people, as
 November's did for the father's and Grete's beliefs about Gregor's
 comprehension. The count describes how the model stores a distinction.
 
-\paragraph{A forecast about the story in 0.22.}
+\paragraph{A forecast about the story in the first December reading.}
 At each read the Reader estimated its own willingness to let go of an
 interpretation. It gave itself 9 out of 10 on 20 of the 25 reads.
 We can compare that estimate with a decision. Separate from its 41
