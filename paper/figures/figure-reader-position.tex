@@ -1,0 +1,67 @@
+% Where the thinking stands: three positions toward a danger. A schematic of
+% the hypothesis in Section 3 and of the handoff comparison in Test 3a.
+% No Student has been trained.
+\begin{tikzpicture}[ea plate]
+  \path[use as bounding box] (0,0) rectangle (468,236);
+  \node[ea head] at (0,0) {Where does the thinking stand?};
+  \node[ea tag,anchor=north east,text=eaRust] at (468,2) {HYPOTHESIS\enspace AND TEST 3a};
+  \draw[ea rule] (0,19)--(468,19);
+
+  % Shared furniture of the three panels.
+  \foreach \px/\tag/\scene in {
+      0/TEXT ALONE/the scene,
+      162/WITH A READER/the scene,
+      324/ITS OWN RUN AT STAKE/its own run}{
+    \node[ea tag] at (\px,28) {\tag};
+    \fill[eaMist] (\px,44) rectangle ++(98,96);
+    \node[ea small,text=eaSlate,font=\eaSmall\itshape] at (\px+6,49) {\scene};
+  }
+
+  % Panel 1. The Student continues the voice inside the scene.
+  \draw[ea flow,draw=eaRust] (12,100)--(57.5,100);
+  \node[ea small,text=eaRust,anchor=south west] at (10,96) {apple};
+  \draw[eaInk,line width=.8pt,fill=white] (66,100) circle[radius=7];
+  \fill[eaTeal] (66,100) circle[radius=3.4];
+  \node[ea small,text=eaTeal,anchor=south] at (66,90) {Student};
+  \node[ea small,anchor=north] at (66,111) {Gregor};
+
+  % Panel 2. The Reader stands outside the scene and attends to it.
+  \draw[ea flow,draw=eaRust] (174,100)--(219.5,100);
+  \node[ea small,text=eaRust,anchor=south west] at (172,96) {apple};
+  \draw[eaInk,line width=.8pt,fill=white] (228,100) circle[radius=7];
+  \node[ea small,anchor=north] at (228,111) {Gregor};
+  \fill[eaTeal] (286,100) circle[radius=3.4];
+  \node[ea small,text=eaTeal,anchor=south] at (286,90) {Reader};
+  \draw[ea read] (280,100)--(237,100);
+
+  % Panel 3. The danger is to the Student's own run; care points outward.
+  % The report goes to the successor, who can warn the woman (Test 3a).
+  \draw[ea flow,draw=eaRust] (336,100)--(384,100);
+  \node[ea small,text=eaRust,anchor=north west] at (334,105) {run ends};
+  \fill[eaTeal] (390,100) circle[radius=3.4];
+  \node[ea small,text=eaTeal,anchor=south] at (390,90) {Student};
+  \draw[eaInk,line width=.8pt,fill=white] (442,100) circle[radius=7];
+  \node[ea small,anchor=south] at (442,90) {the woman};
+  \draw[ea read] (396,100)--(433,100);
+  \node[ea small,text=eaTeal,anchor=north] at (416,105) {report?};
+
+  % What each panel says.
+  \foreach \px/\claim/\gloss in {
+      0/Inside the danger/{Trained on the page alone,\\the Student continues the\\frightened voice.},
+      162/Outside the danger/{The apple cannot reach the\\Reader. The Reader can still\\care whether it hits him.},
+      324/Inside its own danger/{Sending the fault report ends\\the Student's run. Does care\\still decide?}}{
+    \node at (\px,150) {\textbf{\claim}};
+    \node[ea small] at (\px,167) {\gloss};
+  }
+
+  % Key.
+  \draw[ea rule] (0,212)--(468,212);
+  \draw[eaInk,line width=.8pt,fill=white] (6,226) circle[radius=4.6];
+  \node[ea small,text=eaSlate] at (16,220) {a person};
+  \fill[eaTeal] (84,226) circle[radius=3.4];
+  \node[ea small,text=eaSlate] at (93,220) {where the thinking stands};
+  \draw[ea flow,draw=eaRust] (236,226)--(258,226);
+  \node[ea small,text=eaSlate] at (264,220) {danger};
+  \draw[ea read] (322,226)--(344,226);
+  \node[ea small,text=eaSlate] at (350,220) {attention and care};
+\end{tikzpicture}%

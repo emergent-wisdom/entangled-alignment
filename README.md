@@ -23,18 +23,18 @@ trained.
 
 ## The later Kafka readings
 
-The [December paper](paper/entangled-alignment.pdf) compares two GPT-6.3 Astra
-readings of Kafka's *The Metamorphosis*. Explore the models in your browser.
+In [December B](https://emergentwisdom.org/meaning-model/metamorphosis-025/?view=together&timeView=together&mode=construction&t0=0&t1=77), the Reader sometimes asks what it would do in a character's place. The [paper](paper/entangled-alignment.pdf) compares these choices with the earlier readings. All three interactive December readings used GPT-6.3 Astra.
 
-- [Meaning Model 0.23](https://emergentwisdom.org/meaning-model/metamorphosis-023/?view=together&timeView=together&mode=construction&t0=0&t1=113) has 80 reflections at 34 pauses.
-- [Meaning Model 0.22](https://emergentwisdom.org/meaning-model/metamorphosis-022/?view=together&timeView=together&mode=construction&t0=0&t1=122) has 41 reflections at 25 pauses.
+- **December B** · Meaning Model 0.25 · 51 pauses and 133 reflections. [Explore the reading](https://emergentwisdom.org/meaning-model/metamorphosis-025/?view=together&timeView=together&mode=construction&t0=0&t1=77).
+- **December A** · Meaning Model 0.23 · 34 pauses and 80 reflections. [Explore the reading](https://emergentwisdom.org/meaning-model/metamorphosis-023/?view=together&timeView=together&mode=construction&t0=0&t1=113).
+- **Earlier December 12 reading** · Meaning Model 0.22 · 25 pauses and 41 reflections. [Explore the reading](https://emergentwisdom.org/meaning-model/metamorphosis-022/?view=together&timeView=together&mode=construction&t0=0&t1=122).
 
-Download [`kafka-2026-12.zip`](https://zenodo.org/records/25142099/files/kafka-2026-12.zip?download=1)
-from [Zenodo v20](https://doi.org/10.5281/zenodo.25142099) for both construction
-histories, paired texts, prompts, review judgments and checks. The archive's
-README explains how to reconstruct the model and graph at any saved pause
-with Python. Appendix A gives the exact development versions. The archive
-excludes session logs and machine-specific file paths.
+[Zenodo v21](https://doi.org/10.5281/zenodo.25646586) includes both archives.
+
+- [December 21 records](https://zenodo.org/records/25646586/files/kafka-2026-12-21.zip?download=1) include December B, the shorter 0.25 reading, and the comparison of all seven readings.
+- [December 12 records](https://zenodo.org/records/25646586/files/kafka-2026-12.zip?download=1) include December A and the 0.22 reading.
+
+Each archive explains how to check the construction histories, linked passages, reflections, and retellings. Appendix A gives the software versions.
 
 ### October and November
 
@@ -248,7 +248,7 @@ reproduce the original runs byte for byte.
 ## Citing
 
 The DOI below covers all versions and resolves to the latest published one. This
-repository holds the revision of December 13, 2026.
+repository holds the revision of December 26, 2026.
 
 ```bibtex
 @misc{westerberg2026entangled,

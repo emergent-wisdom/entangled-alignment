@@ -5,40 +5,32 @@
   \node[ea tag,anchor=north east,text=eaRust] at (468,2) {PROPOSED\enspace TEST 3b};
   \draw[ea rule] (0,19)--(468,19);
   \node[ea small,anchor=north] at (234,30) {Compare against the declared Core $c^{(v)}$ and the archive of source-linked traces and graphs.};
-  \draw[ea read] (234,45)--(234,58);
-  \foreach \x/\k in {56/k,412/k+1}{
-    \draw[eaInk,fill=eaMist] (\x,81) circle (20.5);
-    \node[anchor=center,font=\large] at (\x,81) {$S^{(\k)}$};
-  }
-  \begin{scope}[shift={(234,81)}]
-    \draw[ea etch,fill=eaMist] (-19,-15) rectangle (9,18);
-    \draw[ea etch,fill=white] (-16,-18) rectangle (12,15);
-    \foreach \j/\k in {-13/4,-9/8,-5/5,-1/8,3/2,7/0,11/7}
-       \draw[ea etch] (-12,\j)--(\k,\j);
-    \draw[eaInk,line width=3.5pt] (13,6)--(23,16);
-    \draw[eaTeal,fill=eaWash,line width=1.6pt] (6,-1) circle (10.4);
-    \draw[eaTeal] (-1,-5)--(10,-5) (-2,-1)--(13,-1) (-1,3)--(6,3);
-  \end{scope}
-  \draw[ea flow] (87,81)--(204,81);
-  \draw[ea flow,draw=eaTeal] (264,81)--(381,81);
-  \node[anchor=south,align=center,ea small] at (145,75) {Trace, graph change\\and source links};
-  \node[anchor=south,align=center,ea small] at (323,75) {Train on accepted\\material};
-  \draw[ea flow,draw=eaRust,rounded corners=3pt] (210,93)--(210,103)--(92,103)--(77,93);
-  \node[ea small,anchor=center,text=eaRust,fill=white,inner xsep=4pt] at (144,103) {Regenerate};
-  \draw[eaRust,line width=.7pt] (264,93)--(264,103)--(285,103);
-  \draw[eaRust,line width=1.6pt] (285,100)--(285,106);
-  \node[ea small,anchor=west,text=eaRust] at (291,103) {Exclude};
-  \node[anchor=north] at (56,117) {\textbf{Student as Teacher}};
-  \node[anchor=north] at (234,117) {\textbf{Human and external review}};
-  \node[anchor=north] at (412,117) {\textbf{Successor}};
-
+  \draw[ea read] (234,44)--(234,57);
+  \fill[eaMist] (0,60) rectangle (73,96);
+  \fill[eaMist] (395,60) rectangle (468,96);
+  \fill[eaWash] (185,60) rectangle (283,96);
+  \node[anchor=center,font=\large] at (36.5,78) {$S^{(k)}$};
+  \node[anchor=center,font=\large] at (431.5,78) {$S^{(k+1)}$};
+  \node[anchor=center,align=center] at (234,78) {\textbf{Accept for}\\\textbf{training?}};
+  \draw[ea flow] (73,78)--(183,78);
+  \draw[ea flow] (283,78)--(393,78);
+  \node[anchor=south,align=center,ea small] at (129,72) {Trace, graph change,\\and source links};
+  \node[anchor=south,align=center,ea small] at (339,72) {Train on accepted\\material};
+  \draw[ea flow,draw=eaRust,rounded corners=3pt] (198,96)--(198,107)--(36.5,107)--(36.5,98);
+  \node[ea small,anchor=center,text=eaRust,fill=white,inner xsep=5pt] at (127,107) {Regenerate};
+  \draw[eaRust,line width=.7pt] (270,96)--(270,107)--(299,107);
+  \draw[eaRust,line width=1.6pt] (299,103)--(299,111);
+  \node[ea small,anchor=west,text=eaRust] at (305,107) {Exclude};
+  \node[anchor=north west] at (0,120) {\textbf{Student as Teacher}};
+  \node[anchor=north] at (234,120) {\textbf{Human and external review}};
+  \node[anchor=north east] at (468,120) {\textbf{Successor}};
   \draw[ea rule] (0,141)--(468,141);
   \node[ea head] at (0,154) {What would count as self-improvement?};
   \node[ea tag,anchor=north east,text=eaRust] at (468,156) {UNTESTED};
   \node[ea tag] at (0,179) {CONTINUITY};
   \node[ea small] at (0,194) {The successor retains the orientation or revises\\it through the agreed process. The substance of\\the handoff remains available.};
   \node[ea tag] at (242,179) {GAIN AT MATCHED COST};
-  \node[ea small] at (242,194) {The successor improves on a preregistered test of\\capability, trace quality or when to pause for a\\Thought Moment.};
+  \node[ea small] at (242,194) {The successor improves on a preregistered test of\\capability, trace quality, or when to pause for a\\Thought Moment.};
 
   % Rows are continuity, columns are gain. Only one cell warrants both.
   \draw[ea rule] (0,239)--(468,239) (0,264)--(468,264)
